@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#112d3b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AR山ナビ"><title>AR山ナビ v6.3</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#112d3b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AR山ナビ"><title>AR山ナビ v6.4</title><style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d1c29;color:#eef6fa;font:15px system-ui,-apple-system,sans-serif}header{padding:12px 15px;background:#18344a;display:flex;justify-content:space-between;align-items:center;gap:10px}header b{font-size:18px}.tag{font-size:11px;color:#b5d8e8}.wrap{max-width:850px;margin:auto}.view{position:relative;background:#060e16;aspect-ratio:4/3;overflow:hidden}video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scene{position:absolute;inset:0;transform-origin:center}canvas{pointer-events:none}.hud{position:absolute;top:9px;left:9px;background:#0a2232c9;padding:7px 9px;border-radius:8px;font-size:12px;line-height:1.6}.cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none}.cross:before,.cross:after{content:"";position:absolute;background:#ffffffa8}.cross:before{width:18px;height:1px;top:9px}.cross:after{height:18px;width:1px;left:9px}.panel{padding:12px 14px;border-bottom:1px solid #2b4d63}h3{margin:0 0 10px;font-size:15px}button{border:0;border-radius:10px;background:#54b3d0;color:#082435;padding:11px 13px;font-weight:700;font-size:14px;cursor:pointer}button.primary{background:#64d8b5}button.warn{background:#f0c56a}button:disabled{opacity:.45}.buttons{display:flex;gap:7px;flex-wrap:wrap}.buttons>*{flex:1 1 135px}label{display:block;margin:9px 0 5px}input[type=range]{width:100%;accent-color:#56c9e2}small,.hint{color:#b9cedb;font-size:12px;line-height:1.55}.metric{font-variant-numeric:tabular-nums;color:#8be6d5}#message{background:#213b4c;border-radius:8px;padding:10px;min-height:43px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.map{height:185px;position:relative;overflow:hidden;border-radius:9px;background:#243e4e}.map img{width:100%;height:100%;object-fit:cover}.map span{position:absolute;bottom:6px;left:7px;background:#102634d9;font-size:11px;padding:4px;border-radius:4px}details summary{cursor:pointer;font-weight:700}footer{padding:12px 14px;color:#a6becd;font-size:11px;line-height:1.5}.fine{display:flex;align-items:center;gap:7px}.fine button{padding:8px 12px;min-width:42px}.fine input{flex:1;min-width:20px}#progress{height:5px;background:#274658;border-radius:4px;overflow:hidden;margin-top:8px}#bar{height:100%;background:#66d4b4;width:0%}@media(max-width:440px){.view{aspect-ratio:3/4}button{font-size:13px;padding:10px 8px}.grid{grid-template-columns:1fr 1fr}}
 .viewAction{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%}.viewAction button{box-shadow:0 2px 10px #0008;padding-inline:22px}button,.fine button,select{min-height:44px}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:2px}.view{max-height:62svh}.hud summary{padding:4px;cursor:pointer}.actions #message{margin:0;padding:3px 0;min-height:0;background:none}.actions #progress{margin:0 0 8px}.actions #matchActions:not([hidden]){display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.actions #matchActions button{flex:1 1 auto}.actions #cancelMatch{background:transparent;color:white;border:1px solid #7794a6}.fine input[type=range]{min-height:36px}details>summary{min-height:36px;align-content:center}
 body{overflow:hidden}.wrap{max-width:none}.view{position:fixed;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;background:#101920}.scene{touch-action:none}.cross{pointer-events:none}.wrap>header{position:fixed;z-index:2;top:max(10px,env(safe-area-inset-top));left:12px;background:#091621b8;border-radius:13px;padding:7px 10px;pointer-events:none}.wrap>header .tag:last-child{display:none}.wrap>header>div:first-child{display:flex;align-items:center;gap:8px}.wrap>header>div:first-child .tag{display:block}.wrap>header b{font-size:14px}.hud{top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:10px;z-index:1}.hud summary{min-height:32px}.actions{position:fixed;z-index:2;bottom:max(9px,env(safe-area-inset-bottom));right:10px;left:10px;border:0;background:none;padding:0;display:flex;align-items:flex-end;flex-direction:column;gap:6px;pointer-events:none}.actions button,.actions output{pointer-events:auto}.actions button,#settings{background:#142633de;color:white;border:1px solid #ffffff65;border-radius:24px;padding:8px 14px;box-shadow:0 1px 5px #0006}.actions button.primary{background:#b4f3dc;color:#092b20}.viewAction{position:static;transform:none;max-width:none;width:auto}.actions>.fine{margin:0!important;gap:0}.actions>.fine span{display:none}.actions output{padding:7px;color:white;background:#142633de}.actions #message{position:absolute;right:0;bottom:100%;max-width:min(400px,95%);margin-bottom:7px;background:#102332df;border-radius:12px;padding:6px 10px;font-size:13px}.actions #matchActions:not([hidden]){margin:0;gap:4px}.actions #progress{width:min(280px,80vw)}body.frozen .actions>.fine{display:none}#settings{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:3}#sheet{position:fixed;z-index:4;top:max(9px,env(safe-area-inset-top));right:8px;width:min(390px,95vw);max-height:85dvh;overflow:auto;background:#152936f5;border-radius:16px;padding:9px;box-shadow:0 5px 24px #0008}#dismiss{display:block;margin-left:auto}.hud[open]{bottom:64px}body.frozen .hud{display:none}.actions [hidden],#sheet[hidden]{display:none}
@@ -8,7 +8,7 @@ body.frozen .view{inset:0;margin:auto;width:min(100vw,calc(100dvh * var(--shot-r
 #focusRing{position:fixed;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid #ffdb73;border-radius:8px;box-shadow:0 0 3px #182327;pointer-events:none}
 #scaleDialog[open]{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:none;background:transparent;color:white;touch-action:manipulation}#scaleDialog::backdrop{background:transparent}#scaleBar{position:absolute;left:3%;right:3%;top:max(6px,env(safe-area-inset-top));padding:6px 10px;background:#102330ed;border-radius:10px}#scaleBar p{margin:2px 0 5px}#heightBar:not([hidden]){display:flex;gap:4px}body:has(#heightBar:not([hidden])) .actions> :not(#heightBar):not(#message){display:none}#tapMark{position:fixed;width:36px;height:36px;transform:translate(-50%,-50%);border:3px solid #ffcf57;border-radius:50%;box-shadow:0 0 0 2px #13232a,inset 0 0 0 1px #13232a;pointer-events:none}#tapMark.ok{border-color:#79ffb3}#tapStatus:not(:empty){display:block;color:#ffdc7c}#tapStatus.ok{color:#96ffc5}#heightBar button.pressed{background:#c1f8dd;color:#082324}button:active{filter:brightness(1.35)}#bearingBadge{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 42px);left:12px;z-index:2;background:#091621e6;color:white;padding:5px 10px;border-radius:9px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none}
 #exitApp{position:fixed;right:80px;top:max(10px,env(safe-area-inset-top));z-index:3;background:#142633de;color:white;border:1px solid #ffffff65;border-radius:24px;padding:8px 14px}
-#dirDialog[open]{position:fixed;inset:0;border:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0}#dirDialog::backdrop{background:transparent}.dirBox{position:absolute;top:max(4px,env(safe-area-inset-top));left:2%;right:2%;background:#102330ed;color:white;border-radius:10px;padding:7px}.dirBox p{margin:4px}.dirBox label{display:inline-block}.dirBox select{max-width:48vw}#photoDialog{padding:8px;max-width:96vw;max-height:96dvh;background:#12232e;color:white;border:0;border-radius:12px;text-align:center}#photoPreview{display:block;max-width:89vw;max-height:72dvh;margin:0 auto 8px}#photoDownload{display:inline-block;padding:12px 16px;background:#b4f3dc;color:#092b20;border-radius:22px;text-decoration:none;font-weight:bold}#sheet{box-sizing:border-box;padding:0 14px 12px;max-height:88dvh;background:#112633fa;color:#eff8fb;overscroll-behavior:contain;scroll-padding-top:64px}#sheet .prefHead{display:flex;align-items:center;position:sticky;top:0;background:#112633;z-index:2;padding:8px 0;font-size:18px}#sheet button{margin:0;min-height:44px}#sheet #dismiss{margin-left:auto;background:#254453;color:#fff;padding:8px 16px}#sheet .quick{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:4px 0 12px}#sheet .quick>*{min-width:0;padding-inline:3px}#sheet #sessionStart,#sheet #alignmentStatus{grid-column:1/-1}#sheet #sessionStart{background:#a4efd8;color:#0a302a;font-weight:700;font-size:16px}#sheet #alignmentStatus{color:#bad2de;font-size:12px}#sheet #alignmentStatus:empty,#sheet button[hidden]{display:none}#sheet .pref{border-top:1px solid #34505e;margin:0;padding:0}#sheet .pref>summary{display:flex;align-items:center;justify-content:space-between;min-height:49px;list-style:none;font-size:15px}#sheet .pref>summary::-webkit-details-marker{display:none}#sheet .pref>summary:after{content:"";width:8px;height:8px;border:solid #91cbbf;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px}#sheet .pref[open]>summary:after{transform:rotate(225deg);margin-top:8px}#sheet .pref[open]>summary{color:#a4efd8}#sheet .prefBody{padding:0 2px 12px;overflow-wrap:anywhere}#sheet .prefBody button:not([data-adj]),#sheet .quick button:not(#sessionStart){background:#254755;color:white;width:100%;margin-block:3px}#sheet .prefBody select,#sheet .prefBody input{max-width:100%;box-sizing:border-box}#sheet .prefBody label{display:block;margin:10px 0}#sheet .prefBody details{margin:8px 0}#sheet #reset{color:#ffc9ba}#sheet footer{font-size:13px;line-height:1.65}#sheet .grid{grid-template-columns:1fr}#sheet .prefBody .fine input{min-width:0}#opticDlg{position:fixed;inset:auto 0 max(6px,env(safe-area-inset-bottom));margin:0 auto;background:#102533ee;color:white;border:1px solid #577684;padding:10px;border-radius:14px;width:min(96vw,460px);max-height:55dvh;font-size:14px;line-height:1.45}#opticDlg::backdrop{background:transparent}#opticCount{font-size:12px;color:#abe5da;margin:4px 0}#opticDlg button{margin:3px;padding:9px 12px}#opticDlg button[hidden]{display:none}#opticAgain,#opticCancel{background:#314c60;color:white}</style></head><body><div class="wrap"><header><div><b>AR山ナビ</b><div class="tag">v6.3</div></div><div class="tag">観測地点</div></header>
+#dirDialog[open]{position:fixed;inset:0;border:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0}#dirDialog::backdrop{background:transparent}.dirBox{position:absolute;top:max(4px,env(safe-area-inset-top));left:2%;right:2%;background:#102330ed;color:white;border-radius:10px;padding:7px}.dirBox p{margin:4px}.dirBox label{display:inline-block}.dirBox select{max-width:48vw}#photoDialog{padding:8px;max-width:96vw;max-height:96dvh;background:#12232e;color:white;border:0;border-radius:12px;text-align:center}#photoPreview{display:block;max-width:89vw;max-height:72dvh;margin:0 auto 8px}#photoDownload{display:inline-block;padding:12px 16px;background:#b4f3dc;color:#092b20;border-radius:22px;text-decoration:none;font-weight:bold}#sheet{box-sizing:border-box;padding:0 14px 12px;max-height:88dvh;background:#112633fa;color:#eff8fb;overscroll-behavior:contain;scroll-padding-top:64px}#sheet .prefHead{display:flex;align-items:center;position:sticky;top:0;background:#112633;z-index:2;padding:8px 0;font-size:18px}#sheet button{margin:0;min-height:44px}#sheet #dismiss{margin-left:auto;background:#254453;color:#fff;padding:8px 16px}#sheet .quick{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:4px 0 12px}#sheet .quick>*{min-width:0;padding-inline:3px}#sheet #sessionStart,#sheet #alignmentStatus{grid-column:1/-1}#sheet #sessionStart{background:#a4efd8;color:#0a302a;font-weight:700;font-size:16px}#sheet #alignmentStatus{color:#bad2de;font-size:12px}#sheet #alignmentStatus:empty,#sheet button[hidden]{display:none}#sheet .pref{border-top:1px solid #34505e;margin:0;padding:0}#sheet .pref>summary{display:flex;align-items:center;justify-content:space-between;min-height:49px;list-style:none;font-size:15px}#sheet .pref>summary::-webkit-details-marker{display:none}#sheet .pref>summary:after{content:"";width:8px;height:8px;border:solid #91cbbf;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px}#sheet .pref[open]>summary:after{transform:rotate(225deg);margin-top:8px}#sheet .pref[open]>summary{color:#a4efd8}#sheet .prefBody{padding:0 2px 12px;overflow-wrap:anywhere}#sheet .prefBody button:not([data-adj]),#sheet .quick button:not(#sessionStart){background:#254755;color:white;width:100%;margin-block:3px}#sheet .prefBody select,#sheet .prefBody input{max-width:100%;box-sizing:border-box}#sheet .prefBody label{display:block;margin:10px 0}#sheet .prefBody details{margin:8px 0}#sheet #reset{color:#ffc9ba}#sheet footer{font-size:13px;line-height:1.65}#sheet .grid{grid-template-columns:1fr}#sheet .prefBody .fine input{min-width:0}#opticDlg{position:fixed;inset:auto 0 max(6px,env(safe-area-inset-bottom));margin:0 auto;background:#102533ee;color:white;border:1px solid #577684;padding:10px;border-radius:14px;width:min(96vw,460px);max-height:55dvh;font-size:14px;line-height:1.45}#opticDlg::backdrop{background:transparent}#opticCount{font-size:12px;color:#abe5da;margin:4px 0}#opticDlg button{margin:3px;padding:9px 12px}#opticDlg button[hidden]{display:none}#opticAgain,#opticCancel{background:#314c60;color:white}</style></head><body><div class="wrap"><header><div><b>AR山ナビ</b><div class="tag">v6.4</div></div><div class="tag">観測地点</div></header>
 <div class="view" id="view"><div class="scene" id="scene"><video id="camera" autoplay playsinline muted></video><canvas hidden id="still"></canvas><canvas id="overlay"></canvas></div><div class="cross"></div><div hidden id="focusRing" aria-hidden="true"></div><canvas id="editSurface" hidden aria-label="写真上で稜線を編集"></canvas>
 <details class="hud"><summary>方位・センサー</summary><b id="siteName">地点未取得</b><br><span id="sensorStatus">センサー未開始</span><br>方位 <b class="metric" id="headingText">—</b>　仰角 <b class="metric" id="pitchText">—</b><br>傾き <b class="metric" id="rollText">—</b>　画角 <b class="metric" id="fovText">65°</b>　DEM <b class="metric" id="demText">未取得</b></details></div>
 <section class="panel actions"><div id="heightBar" hidden aria-label="上下の位置合わせ"><button id="ridgeUp" aria-label="稜線を上へ">▲ 上へ</button> <button id="ridgeDown" aria-label="稜線を下へ">▼ 下へ</button> <button id="heightDone">完了</button></div><div class="viewAction">
@@ -1061,7 +1061,7 @@ function opticCorners(im,w,h){
       a+=u*u;b+=u*v;c+=v*v;
     }
     const score=a+c-Math.hypot(a-c,2*b);
-    if(score>1500)pts.push({x,y,score});
+    if(score>700)pts.push({x,y,score});
   }
   const out=[];
   for(const p of pts.sort((a,b)=>b.score-a.score)){
@@ -1092,7 +1092,7 @@ function opticMatch(s,im,pose){
       if(score>.70)scores.push([u,v,score]);
       if(score>best){best=score;bx=u;by=v;}
     }
-    if(bx===undefined||scores.some(([u,v,q])=>q>best-.055&&(u-bx)**2+(v-by)**2>16))continue;
+    if(bx===undefined||scores.some(([u,v,q])=>q>best-.035&&(u-bx)**2+(v-by)**2>16))continue;
     pairs.push({x:x-w/2,y:y-h/2,u:bx-w/2,v:by-h/2,m,id:x+y*w});
   }
   return pairs;
@@ -1154,7 +1154,7 @@ function opticBegin(){
   const v=$('camera'),sw=v.videoWidth,sh=v.videoHeight;
   const w=Math.round(320*sw/Math.max(sw,sh)),h=Math.round(320*sh/Math.max(sw,sh));
   opticSession={sw,sh,w,h,groups:[],key:opticKey(),f:opticActive()?.k[0]||160/Math.tan(+$('fov').value*RAD/2),angle:window.screen.orientation?.angle??0};
-  $('opticTake').hidden=false;$('opticSave').hidden=true;$('opticCount').textContent='同じ場所で撮影してください。画像は保存しません。';opticGuide();
+  $('opticTake').disabled=false;$('opticTake').textContent='正面を撮影';$('opticTake').hidden=false;$('opticSave').hidden=true;$('opticCount').textContent='同じ場所で撮影してください。画像は保存しません。';opticGuide();
 }
 $('opticStart').onclick=()=>{
   settings(false);
@@ -1165,31 +1165,59 @@ $('opticStart').onclick=()=>{
 $('opticDlg').onclose=()=>{opticSession=null;};
 $('opticCancel').onclick=()=>$('opticDlg').close();
 $('opticAgain').onclick=opticBegin;
+function opticHint(s){
+  if(!s.base)return '';
+  const x=delta(heading,s.base.h),y=pitch-s.base.p,r=Math.abs(delta(roll,s.base.r)),i=s.groups.length;
+  if(i<2){
+    const t=i===0?x:-x;
+    if(t<5)return (i?'左':'右')+'へあと約'+Math.round(9-t)+'°';
+    if(t>16)return '少し正面に戻してください';
+  }else if(Math.abs(x)>8)return x>0?'少し左に戻してください':'少し右に戻してください';
+  if(i===2){
+    if(y<5)return '上へあと約'+Math.round(9-y)+'°';
+    if(y>16)return '少し下に戻してください';
+  }else if(Math.abs(y)>8)return y>0?'少し下に戻してください':'少し上に戻してください';
+  if(i===3){
+    if(r<14)return 'スマホをさらに'+Math.round(23-r)+'°傾けてください';
+    if(r>38)return '傾きを少し戻してください';
+  }else if(r>12)return '傾きを正面のときに近づけてください';
+  return '';
+}
 $('opticTake').onclick=()=>{
+  const s=opticSession,button=$('opticTake');
+  if(!s||s.busy)return;
+  s.busy=true;button.disabled=true;button.textContent='撮影中…';
+  $('opticCount').textContent='そのまま保持してください';
+  setTimeout(()=>{
+    if(s!==opticSession||!$('opticDlg').open)return;
+    try{opticSnap();}
+    catch(e){$('opticCount').textContent='撮影エラー（'+e.name+'）。もう一度撮影してください。';}
+    finally{s.busy=false;button.disabled=false;button.textContent=['正面','右','左','上','傾き'][Math.min(4,s.base?s.groups.length+1:0)]+'を撮影';opticMeter();}
+  },450);
+};
+function opticSnap(){
   const s=opticSession,v=$('camera'),{sw,sh,w,h,base}=s;
-  if(!cameraPoseReady()||v.videoWidth!==sw||v.videoHeight!==sh||s.angle!==(window.screen.orientation?.angle??0)||s.key!==opticKey())return opticGuide('映像や画面の向きが変わりました。最初からやり直してください。');
-  if(performance.now()-lastMotionTime<350&&quietSince===null)return opticGuide('手を止めてからもう一度撮影してください。');
-  const pose={h:heading,p:pitch,r:roll,axes:opticAxes(heading,pitch,roll)};
-  if(!base&&Math.abs(roll)>12)return opticGuide('端末をまっすぐにして正面を撮影してください。');
-  if(base){
-    const x=delta(heading,base.h),y=pitch-base.p,r=Math.abs(delta(roll,base.r)),i=s.groups.length;
-    const ok=i<2?x*(i?-1:1)>=6&&Math.abs(x)<=15&&Math.abs(y)<5&&r<7:i===2?y>=6&&y<=15&&Math.abs(x)<6&&r<7:r>=17&&r<=36&&Math.abs(x)<6&&Math.abs(y)<6;
-    if(!ok){opticGuide();$('opticCount').textContent='正面から　右 '+x.toFixed(0)+'°　上 '+y.toFixed(0)+'°　傾き '+r.toFixed(0)+'°';return;}
+  if(!v.videoWidth||v.readyState<2){$('opticCount').textContent='カメラの映像を待っています。再度撮影してください。';return;}
+  if(v.videoWidth!==sw||v.videoHeight!==sh||s.angle!==(window.screen.orientation?.angle??0)||s.key!==opticKey()){
+    $('opticCount').textContent='画面の向きが変わりました。向きを固定して「やり直す」を押してください。';return;
   }
+  const hint=opticHint(s);
+  if(hint){$('opticCount').textContent='未撮影。角度案内に合わせて再度撮影してください。';return;}
+  const pose={h:heading,p:pitch,r:roll,axes:opticAxes(heading,pitch,roll)};
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;
   const ctx=cv.getContext('2d');ctx.drawImage(v,0,0,w,h);
   const rgba=ctx.getImageData(0,0,w,h).data,im=new Uint8Array(w*h);
   for(let i=0;i<im.length;i++)im[i]=(rgba[4*i]+2*rgba[4*i+1]+rgba[4*i+2])/4;
   if(!base){
     s.pts=opticCorners(im,w,h);
-    if(s.pts.length<24)return opticGuide('目印が少ないため、模様や角の多い遠景を選んでください。');
+    if(s.pts.length<18){$('opticCount').textContent='特徴点 '+s.pts.length+' / 18点。建物の角や模様を多く入れて再撮影してください。';return;}
     s.base={...pose,im};$('opticCount').textContent='特徴点 '+s.pts.length+'個を記録';
   }else{
     const pairs=opticMatch(s,im,pose);
-    if(pairs.length<12){opticGuide();$('opticCount').textContent='一致 '+pairs.length+'点。少し正面寄りで再撮影してください。';return;}
+    if(pairs.length<10){$('opticCount').textContent='一致 '+pairs.length+' / 10点。'+(s.groups.length===3?'傾きを約17°':'正面から約6°')+'にして再撮影してください。';return;}
     s.groups.push(pairs);$('opticCount').textContent='一致 '+pairs.length+'点';
   }
-  if(s.groups.length<4){opticGuide();return;}
+  navigator.vibrate?.(45);if(s.groups.length<4){opticGuide();return;}
   const result=opticFit(s.groups,opticActive()?.k||[s.f,0,0],w,h);
   $('opticMeter').textContent='';$('opticTake').hidden=true;$('opticTitle').textContent='校正結果';
   if(!result){$('opticText').textContent='一致が不十分です。遠景を選び、各方向で静止して再測定してください。設定は変更していません。';return;}
@@ -1206,7 +1234,9 @@ $('opticSave').onclick=()=>{
 function opticMeter(){
   const s=opticSession;
   if(!s?.base||s.groups.length>=4)return;
-  $('opticMeter').textContent='右 '+delta(heading,s.base.h).toFixed(0)+'°　上 '+(pitch-s.base.p).toFixed(0)+'°　傾き '+Math.abs(delta(roll,s.base.r)).toFixed(0)+'°';
+  const hint=opticHint(s);
+  $('opticMeter').textContent=(hint||'✓ 撮影できます')+'　左右 '+Math.round(delta(heading,s.base.h))+'° 上下 '+Math.round(pitch-s.base.p)+'° 傾き '+Math.round(Math.abs(delta(roll,s.base.r)))+'°';
+  $('opticMeter').style.color=hint?'#ffdc9c':'#a4efd8';
 }
 
 let horizontalRatio=1, verticalRatio=1;
