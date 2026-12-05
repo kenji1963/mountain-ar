@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#112d3b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AR山ナビ"><title>AR山ナビ v6.2</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#112d3b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AR山ナビ"><title>AR山ナビ v6.3</title><style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d1c29;color:#eef6fa;font:15px system-ui,-apple-system,sans-serif}header{padding:12px 15px;background:#18344a;display:flex;justify-content:space-between;align-items:center;gap:10px}header b{font-size:18px}.tag{font-size:11px;color:#b5d8e8}.wrap{max-width:850px;margin:auto}.view{position:relative;background:#060e16;aspect-ratio:4/3;overflow:hidden}video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scene{position:absolute;inset:0;transform-origin:center}canvas{pointer-events:none}.hud{position:absolute;top:9px;left:9px;background:#0a2232c9;padding:7px 9px;border-radius:8px;font-size:12px;line-height:1.6}.cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none}.cross:before,.cross:after{content:"";position:absolute;background:#ffffffa8}.cross:before{width:18px;height:1px;top:9px}.cross:after{height:18px;width:1px;left:9px}.panel{padding:12px 14px;border-bottom:1px solid #2b4d63}h3{margin:0 0 10px;font-size:15px}button{border:0;border-radius:10px;background:#54b3d0;color:#082435;padding:11px 13px;font-weight:700;font-size:14px;cursor:pointer}button.primary{background:#64d8b5}button.warn{background:#f0c56a}button:disabled{opacity:.45}.buttons{display:flex;gap:7px;flex-wrap:wrap}.buttons>*{flex:1 1 135px}label{display:block;margin:9px 0 5px}input[type=range]{width:100%;accent-color:#56c9e2}small,.hint{color:#b9cedb;font-size:12px;line-height:1.55}.metric{font-variant-numeric:tabular-nums;color:#8be6d5}#message{background:#213b4c;border-radius:8px;padding:10px;min-height:43px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.map{height:185px;position:relative;overflow:hidden;border-radius:9px;background:#243e4e}.map img{width:100%;height:100%;object-fit:cover}.map span{position:absolute;bottom:6px;left:7px;background:#102634d9;font-size:11px;padding:4px;border-radius:4px}details summary{cursor:pointer;font-weight:700}footer{padding:12px 14px;color:#a6becd;font-size:11px;line-height:1.5}.fine{display:flex;align-items:center;gap:7px}.fine button{padding:8px 12px;min-width:42px}.fine input{flex:1;min-width:20px}#progress{height:5px;background:#274658;border-radius:4px;overflow:hidden;margin-top:8px}#bar{height:100%;background:#66d4b4;width:0%}@media(max-width:440px){.view{aspect-ratio:3/4}button{font-size:13px;padding:10px 8px}.grid{grid-template-columns:1fr 1fr}}
 .viewAction{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%}.viewAction button{box-shadow:0 2px 10px #0008;padding-inline:22px}button,.fine button,select{min-height:44px}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:2px}.view{max-height:62svh}.hud summary{padding:4px;cursor:pointer}.actions #message{margin:0;padding:3px 0;min-height:0;background:none}.actions #progress{margin:0 0 8px}.actions #matchActions:not([hidden]){display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.actions #matchActions button{flex:1 1 auto}.actions #cancelMatch{background:transparent;color:white;border:1px solid #7794a6}.fine input[type=range]{min-height:36px}details>summary{min-height:36px;align-content:center}
 body{overflow:hidden}.wrap{max-width:none}.view{position:fixed;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;background:#101920}.scene{touch-action:none}.cross{pointer-events:none}.wrap>header{position:fixed;z-index:2;top:max(10px,env(safe-area-inset-top));left:12px;background:#091621b8;border-radius:13px;padding:7px 10px;pointer-events:none}.wrap>header .tag:last-child{display:none}.wrap>header>div:first-child{display:flex;align-items:center;gap:8px}.wrap>header>div:first-child .tag{display:block}.wrap>header b{font-size:14px}.hud{top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:10px;z-index:1}.hud summary{min-height:32px}.actions{position:fixed;z-index:2;bottom:max(9px,env(safe-area-inset-bottom));right:10px;left:10px;border:0;background:none;padding:0;display:flex;align-items:flex-end;flex-direction:column;gap:6px;pointer-events:none}.actions button,.actions output{pointer-events:auto}.actions button,#settings{background:#142633de;color:white;border:1px solid #ffffff65;border-radius:24px;padding:8px 14px;box-shadow:0 1px 5px #0006}.actions button.primary{background:#b4f3dc;color:#092b20}.viewAction{position:static;transform:none;max-width:none;width:auto}.actions>.fine{margin:0!important;gap:0}.actions>.fine span{display:none}.actions output{padding:7px;color:white;background:#142633de}.actions #message{position:absolute;right:0;bottom:100%;max-width:min(400px,95%);margin-bottom:7px;background:#102332df;border-radius:12px;padding:6px 10px;font-size:13px}.actions #matchActions:not([hidden]){margin:0;gap:4px}.actions #progress{width:min(280px,80vw)}body.frozen .actions>.fine{display:none}#settings{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:3}#sheet{position:fixed;z-index:4;top:max(9px,env(safe-area-inset-top));right:8px;width:min(390px,95vw);max-height:85dvh;overflow:auto;background:#152936f5;border-radius:16px;padding:9px;box-shadow:0 5px 24px #0008}#dismiss{display:block;margin-left:auto}.hud[open]{bottom:64px}body.frozen .hud{display:none}.actions [hidden],#sheet[hidden]{display:none}
@@ -8,7 +8,7 @@ body.frozen .view{inset:0;margin:auto;width:min(100vw,calc(100dvh * var(--shot-r
 #focusRing{position:fixed;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid #ffdb73;border-radius:8px;box-shadow:0 0 3px #182327;pointer-events:none}
 #scaleDialog[open]{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:none;background:transparent;color:white;touch-action:manipulation}#scaleDialog::backdrop{background:transparent}#scaleBar{position:absolute;left:3%;right:3%;top:max(6px,env(safe-area-inset-top));padding:6px 10px;background:#102330ed;border-radius:10px}#scaleBar p{margin:2px 0 5px}#heightBar:not([hidden]){display:flex;gap:4px}body:has(#heightBar:not([hidden])) .actions> :not(#heightBar):not(#message){display:none}#tapMark{position:fixed;width:36px;height:36px;transform:translate(-50%,-50%);border:3px solid #ffcf57;border-radius:50%;box-shadow:0 0 0 2px #13232a,inset 0 0 0 1px #13232a;pointer-events:none}#tapMark.ok{border-color:#79ffb3}#tapStatus:not(:empty){display:block;color:#ffdc7c}#tapStatus.ok{color:#96ffc5}#heightBar button.pressed{background:#c1f8dd;color:#082324}button:active{filter:brightness(1.35)}#bearingBadge{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 42px);left:12px;z-index:2;background:#091621e6;color:white;padding:5px 10px;border-radius:9px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none}
 #exitApp{position:fixed;right:80px;top:max(10px,env(safe-area-inset-top));z-index:3;background:#142633de;color:white;border:1px solid #ffffff65;border-radius:24px;padding:8px 14px}
-#dirDialog[open]{position:fixed;inset:0;border:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0}#dirDialog::backdrop{background:transparent}.dirBox{position:absolute;top:max(4px,env(safe-area-inset-top));left:2%;right:2%;background:#102330ed;color:white;border-radius:10px;padding:7px}.dirBox p{margin:4px}.dirBox label{display:inline-block}.dirBox select{max-width:48vw}#photoDialog{padding:8px;max-width:96vw;max-height:96dvh;background:#12232e;color:white;border:0;border-radius:12px;text-align:center}#photoPreview{display:block;max-width:89vw;max-height:72dvh;margin:0 auto 8px}#photoDownload{display:inline-block;padding:12px 16px;background:#b4f3dc;color:#092b20;border-radius:22px;text-decoration:none;font-weight:bold}#sheet{box-sizing:border-box;padding:0 14px 12px;max-height:88dvh;background:#112633fa;color:#eff8fb;overscroll-behavior:contain;scroll-padding-top:64px}#sheet .prefHead{display:flex;align-items:center;position:sticky;top:0;background:#112633;z-index:2;padding:8px 0;font-size:18px}#sheet button{margin:0;min-height:44px}#sheet #dismiss{margin-left:auto;background:#254453;color:#fff;padding:8px 16px}#sheet .quick{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:4px 0 12px}#sheet .quick>*{min-width:0;padding-inline:3px}#sheet #sessionStart,#sheet #alignmentStatus{grid-column:1/-1}#sheet #sessionStart{background:#a4efd8;color:#0a302a;font-weight:700;font-size:16px}#sheet #alignmentStatus{color:#bad2de;font-size:12px}#sheet #alignmentStatus:empty,#sheet button[hidden]{display:none}#sheet .pref{border-top:1px solid #34505e;margin:0;padding:0}#sheet .pref>summary{display:flex;align-items:center;justify-content:space-between;min-height:49px;list-style:none;font-size:15px}#sheet .pref>summary::-webkit-details-marker{display:none}#sheet .pref>summary:after{content:"";width:8px;height:8px;border:solid #91cbbf;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px}#sheet .pref[open]>summary:after{transform:rotate(225deg);margin-top:8px}#sheet .pref[open]>summary{color:#a4efd8}#sheet .prefBody{padding:0 2px 12px;overflow-wrap:anywhere}#sheet .prefBody button:not([data-adj]),#sheet .quick button:not(#sessionStart){background:#254755;color:white;width:100%;margin-block:3px}#sheet .prefBody select,#sheet .prefBody input{max-width:100%;box-sizing:border-box}#sheet .prefBody label{display:block;margin:10px 0}#sheet .prefBody details{margin:8px 0}#sheet #reset{color:#ffc9ba}#sheet footer{font-size:13px;line-height:1.65}#sheet .grid{grid-template-columns:1fr}#sheet .prefBody .fine input{min-width:0}</style></head><body><div class="wrap"><header><div><b>AR山ナビ</b><div class="tag">v6.2</div></div><div class="tag">観測地点</div></header>
+#dirDialog[open]{position:fixed;inset:0;border:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0}#dirDialog::backdrop{background:transparent}.dirBox{position:absolute;top:max(4px,env(safe-area-inset-top));left:2%;right:2%;background:#102330ed;color:white;border-radius:10px;padding:7px}.dirBox p{margin:4px}.dirBox label{display:inline-block}.dirBox select{max-width:48vw}#photoDialog{padding:8px;max-width:96vw;max-height:96dvh;background:#12232e;color:white;border:0;border-radius:12px;text-align:center}#photoPreview{display:block;max-width:89vw;max-height:72dvh;margin:0 auto 8px}#photoDownload{display:inline-block;padding:12px 16px;background:#b4f3dc;color:#092b20;border-radius:22px;text-decoration:none;font-weight:bold}#sheet{box-sizing:border-box;padding:0 14px 12px;max-height:88dvh;background:#112633fa;color:#eff8fb;overscroll-behavior:contain;scroll-padding-top:64px}#sheet .prefHead{display:flex;align-items:center;position:sticky;top:0;background:#112633;z-index:2;padding:8px 0;font-size:18px}#sheet button{margin:0;min-height:44px}#sheet #dismiss{margin-left:auto;background:#254453;color:#fff;padding:8px 16px}#sheet .quick{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:4px 0 12px}#sheet .quick>*{min-width:0;padding-inline:3px}#sheet #sessionStart,#sheet #alignmentStatus{grid-column:1/-1}#sheet #sessionStart{background:#a4efd8;color:#0a302a;font-weight:700;font-size:16px}#sheet #alignmentStatus{color:#bad2de;font-size:12px}#sheet #alignmentStatus:empty,#sheet button[hidden]{display:none}#sheet .pref{border-top:1px solid #34505e;margin:0;padding:0}#sheet .pref>summary{display:flex;align-items:center;justify-content:space-between;min-height:49px;list-style:none;font-size:15px}#sheet .pref>summary::-webkit-details-marker{display:none}#sheet .pref>summary:after{content:"";width:8px;height:8px;border:solid #91cbbf;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px}#sheet .pref[open]>summary:after{transform:rotate(225deg);margin-top:8px}#sheet .pref[open]>summary{color:#a4efd8}#sheet .prefBody{padding:0 2px 12px;overflow-wrap:anywhere}#sheet .prefBody button:not([data-adj]),#sheet .quick button:not(#sessionStart){background:#254755;color:white;width:100%;margin-block:3px}#sheet .prefBody select,#sheet .prefBody input{max-width:100%;box-sizing:border-box}#sheet .prefBody label{display:block;margin:10px 0}#sheet .prefBody details{margin:8px 0}#sheet #reset{color:#ffc9ba}#sheet footer{font-size:13px;line-height:1.65}#sheet .grid{grid-template-columns:1fr}#sheet .prefBody .fine input{min-width:0}#opticDlg{position:fixed;inset:auto 0 max(6px,env(safe-area-inset-bottom));margin:0 auto;background:#102533ee;color:white;border:1px solid #577684;padding:10px;border-radius:14px;width:min(96vw,460px);max-height:55dvh;font-size:14px;line-height:1.45}#opticDlg::backdrop{background:transparent}#opticCount{font-size:12px;color:#abe5da;margin:4px 0}#opticDlg button{margin:3px;padding:9px 12px}#opticDlg button[hidden]{display:none}#opticAgain,#opticCancel{background:#314c60;color:white}</style></head><body><div class="wrap"><header><div><b>AR山ナビ</b><div class="tag">v6.3</div></div><div class="tag">観測地点</div></header>
 <div class="view" id="view"><div class="scene" id="scene"><video id="camera" autoplay playsinline muted></video><canvas hidden id="still"></canvas><canvas id="overlay"></canvas></div><div class="cross"></div><div hidden id="focusRing" aria-hidden="true"></div><canvas id="editSurface" hidden aria-label="写真上で稜線を編集"></canvas>
 <details class="hud"><summary>方位・センサー</summary><b id="siteName">地点未取得</b><br><span id="sensorStatus">センサー未開始</span><br>方位 <b class="metric" id="headingText">—</b>　仰角 <b class="metric" id="pitchText">—</b><br>傾き <b class="metric" id="rollText">—</b>　画角 <b class="metric" id="fovText">65°</b>　DEM <b class="metric" id="demText">未取得</b></details></div>
 <section class="panel actions"><div id="heightBar" hidden aria-label="上下の位置合わせ"><button id="ridgeUp" aria-label="稜線を上へ">▲ 上へ</button> <button id="ridgeDown" aria-label="稜線を下へ">▼ 下へ</button> <button id="heightDone">完了</button></div><div class="viewAction">
@@ -30,12 +30,12 @@ body.frozen .view{inset:0;margin:auto;width:min(100vw,calc(100dvh * var(--shot-r
 <select id="regionRadius"><option value="5">半径5 km</option><option value="10" selected>半径10 km</option><option value="20">半径20 km</option></select>
 <p id="regionSize" class="hint"></p><button id="regionSave">この山域を保存</button>
 <p id="regionMsg" class="hint" role="status"></p><div id="regionList"></div>
-</div></details><details class="pref"><summary>方位の校正</summary><div class="prefBody"><button id="calStart">8の字で方位を調整</button><p class="hint" id="calHint" role="status"></p><button id="dirStart">山頂で方角を校正</button><button id="liftStart">水平から方位を校正（試験）</button></div></details><details class="pref"><summary>稜線の倍率・位置・回転中心</summary><div class="prefBody"><label for="ridgeScale"><strong>稜線だけの拡大・縮小</strong>　<output id="ridgeValue" class="metric" for="ridgeScale">1.00倍</output></label>
+</div></details><details class="pref"><summary>方位の校正</summary><div class="prefBody"><button id="calStart">8の字で方位を調整</button><p class="hint" id="calHint" role="status"></p><button id="dirStart">山頂で方角を校正</button><button id="liftStart">水平から方位を校正（試験）</button></div></details><details class="pref"><summary>稜線の倍率・位置・回転中心</summary><div class="prefBody"><button id="opticStart">カメラ自動校正（試験）</button><p id="opticState" class="hint"></p><button id="opticOff" hidden>自動校正を解除</button><label for="ridgeScale"><strong>稜線だけの拡大・縮小</strong>　<output id="ridgeValue" class="metric" for="ridgeScale">1.00倍</output></label>
 <div class="fine"><span>縮小</span><input id="ridgeScale" type="range" min="0.25" max="3" step="0.01" value="1"><span>拡大</span></div>
 <div class="grid"><div><label>方位補正 <b class="metric" id="azVal">0°</b></label><div class="fine"><button data-adj="az" data-step="-1">−</button><input id="az" type="range" min="-60" max="60" step="0.5" value="0"><button data-adj="az" data-step="1">＋</button></div></div><div><label>上下補正 <b class="metric" id="elVal">0°</b></label><div class="fine"><button data-adj="el" data-step="-1">−</button><input id="el" type="range" min="-100" max="100" step="0.1" value="0"><button data-adj="el" data-step="1">＋</button></div></div></div><button id="measurePivot">目印で回転中心を合わせる</button><details><summary>回転中心の手動設定</summary><p class="hint">画面の自動回転をロックし、端末をまっすぐにして稜線を合わせます。同じ峰を見ながら左右に倒し、ずれが小さくなる位置を探してください。</p>
 <label>左右（＋は右） <output id="pivotXValue">0%</output><input id="pivotX" type="range" min="-100" max="100" step="0.1" value="0"></label>
 <label>上下（＋は下） <output id="pivotYValue">0%</output><input id="pivotY" type="range" min="-100" max="100" step="0.1" value="0"></label>
-<button id="resetPivot">回転中心を中央に戻す</button></details><details><summary>倍率と画角の校正</summary><button id="measureScale">上下の傾きで倍率を測る</button><button id="measureYaw">左右に振って横倍率を測る</button><button id="measureYaw90">約90°振って横倍率を測る</button><label>映像の長辺画角（1倍・手動校正） <b class="metric" id="fovVal">65°</b></label><input id="fov" type="range" min="30" max="150" step="1" value="65"><p class="hint">中央の山頂を合わせ、左右の峰の間隔を確認します。緑線の峰が外側なら画角を大きく、内側なら小さくしてください。設定はカメラ別に記憶します。</p></details><button id="reset">補正をリセット</button></div></details><details class="pref"><summary>アプリ情報・インストール</summary><div class="prefBody"><button id="installApp">アプリをインストール</button><span id="installGuide" role="status"></span> <p class="hint">山名・山頂位置の出典：<a href="https://maps.gsi.go.jp/3d/mountain/mountain.html" target="_blank" rel="noopener">国土地理院「日本の主な山岳標高一覧」</a>（飯盛山周辺は既存データを補足）</p><footer>試作版です。稜線はDEMによる予測で、静止画で自動照合した後は重なりを目視で確認してください。スマートフォンの方位・姿勢情報は端末やブラウザにより精度・取得可否が異なります。カメラ・センサーはHTTPSまたはlocalhostで開いた場合に利用できることが多く、HTMLを直接開くと制限される場合があります。登山の安全判断には使用しないでください。</footer></div></details></aside></div><dialog id="photoDialog" aria-label="稜線入りの写真"><img id="photoPreview" alt="撮影した稜線入りの写真"><div><a id="photoDownload" download>写真を保存</a> <button id="photoClose">閉じる</button></div></dialog><dialog id="liftDialog" style="max-width:90vw;width:360px;border:0;border-radius:16px;background:#102330;color:white"><b>水平から方位を校正（試験）</b><p id="liftText" aria-live="polite"></p><p id="liftStats"></p><button id="liftApply" hidden>今回だけ適用</button> <button id="liftRetry">やり直す</button> <button id="liftClose">閉じる</button><p><button id="liftClear">今回の方位補正を解除</button></p></dialog><dialog id="dirDialog" aria-label="山頂で方角を校正"><div class="dirBox"><label>目印の山 <select id="dirPeak"></select></label> <button id="dirSave">中央に合わせて記録</button> <button id="dirClose">閉じる</button><p id="dirMsg" role="status"></p><button id="dirClear">方角別の記録を消去</button></div></dialog><dialog id="scaleDialog" aria-label="稜線の倍率測定"><span id="tapMark" hidden aria-hidden="true"></span><div id="scaleBar"><strong id="tapStatus" role="status"></strong><p id="scaleGuide" role="status"></p><button id="scaleRecord">中心を記録</button> <button id="pivotRetry" hidden>測り直す</button> <button id="scaleCancel">閉じる</button></div></dialog><dialog id="calDialog" aria-labelledby="calTitle"><h2 id="calTitle"></h2><div id="calMark" aria-hidden="true"></div><p id="calGuide" role="status"></p><p id="calCompare" class="hint"></p><progress id="calProgress" max="100" aria-label="測定の進み具合"></progress><button id="calApply" hidden>今回だけ適用</button> <button id="calReset" hidden>磁気補正を解除</button> <button id="calClose">中止</button></dialog>
+<button id="resetPivot">回転中心を中央に戻す</button></details><details><summary>倍率と画角の校正</summary><button id="measureScale">上下の傾きで倍率を測る</button><button id="measureYaw">左右に振って横倍率を測る</button><button id="measureYaw90">約90°振って横倍率を測る</button><label>映像の長辺画角（1倍・手動校正） <b class="metric" id="fovVal">65°</b></label><input id="fov" type="range" min="30" max="150" step="1" value="65"><p class="hint">中央の山頂を合わせ、左右の峰の間隔を確認します。緑線の峰が外側なら画角を大きく、内側なら小さくしてください。設定はカメラ別に記憶します。</p></details><button id="reset">補正をリセット</button></div></details><details class="pref"><summary>アプリ情報・インストール</summary><div class="prefBody"><button id="installApp">アプリをインストール</button><span id="installGuide" role="status"></span> <p class="hint">山名・山頂位置の出典：<a href="https://maps.gsi.go.jp/3d/mountain/mountain.html" target="_blank" rel="noopener">国土地理院「日本の主な山岳標高一覧」</a>（飯盛山周辺は既存データを補足）</p><footer>試作版です。稜線はDEMによる予測で、静止画で自動照合した後は重なりを目視で確認してください。スマートフォンの方位・姿勢情報は端末やブラウザにより精度・取得可否が異なります。カメラ・センサーはHTTPSまたはlocalhostで開いた場合に利用できることが多く、HTMLを直接開くと制限される場合があります。登山の安全判断には使用しないでください。</footer></div></details></aside></div><dialog id="photoDialog" aria-label="稜線入りの写真"><img id="photoPreview" alt="撮影した稜線入りの写真"><div><a id="photoDownload" download>写真を保存</a> <button id="photoClose">閉じる</button></div></dialog><dialog id="opticDlg" aria-labelledby="opticTitle"><strong id="opticTitle"></strong><div id="opticText" role="status"></div><div id="opticMeter" style="color:#a4efd8"></div><div id="opticCount"></div><button id="opticTake">撮影</button><button id="opticSave" hidden>保存して適用</button><button id="opticAgain">やり直す</button><button id="opticCancel">閉じる</button></dialog><dialog id="liftDialog" style="max-width:90vw;width:360px;border:0;border-radius:16px;background:#102330;color:white"><b>水平から方位を校正（試験）</b><p id="liftText" aria-live="polite"></p><p id="liftStats"></p><button id="liftApply" hidden>今回だけ適用</button> <button id="liftRetry">やり直す</button> <button id="liftClose">閉じる</button><p><button id="liftClear">今回の方位補正を解除</button></p></dialog><dialog id="dirDialog" aria-label="山頂で方角を校正"><div class="dirBox"><label>目印の山 <select id="dirPeak"></select></label> <button id="dirSave">中央に合わせて記録</button> <button id="dirClose">閉じる</button><p id="dirMsg" role="status"></p><button id="dirClear">方角別の記録を消去</button></div></dialog><dialog id="scaleDialog" aria-label="稜線の倍率測定"><span id="tapMark" hidden aria-hidden="true"></span><div id="scaleBar"><strong id="tapStatus" role="status"></strong><p id="scaleGuide" role="status"></p><button id="scaleRecord">中心を記録</button> <button id="pivotRetry" hidden>測り直す</button> <button id="scaleCancel">閉じる</button></div></dialog><dialog id="calDialog" aria-labelledby="calTitle"><h2 id="calTitle"></h2><div id="calMark" aria-hidden="true"></div><p id="calGuide" role="status"></p><p id="calCompare" class="hint"></p><progress id="calProgress" max="100" aria-label="測定の進み具合"></progress><button id="calApply" hidden>今回だけ適用</button> <button id="calReset" hidden>磁気補正を解除</button> <button id="calClose">中止</button></dialog>
 <iframe hidden id="extractor" title="静止画稜線抽出" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;写真稜線を抽出・修正&lt;/title&gt;&lt;style&gt;body{margin:0;background:#102536;color:#f0f7fb;font-family:system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:18px}h1{font-size:1.4rem}.panel{background:#244253;border-radius:14px;padding:16px;margin:12px 0}label{display:inline-block;margin:8px 12px 8px 0}button,input[type=file]{font:inherit}button{background:#7bdacb;color:#062b32;border:0;border-radius:9px;padding:10px 14px;margin:5px;cursor:pointer}canvas{width:100%;height:auto;display:block;border-radius:12px;background:#294153;touch-action:manipulation}input[type=range]{vertical-align:middle}small{color:#c2d7e0}.stats{line-height:1.8}a{color:#9de8e0}
 .ridge-layout{display:flex;align-items:stretch;gap:6px;width:100%}.ridge-photo{min-width:0;flex:1}.ridge-vcontrols{display:flex;gap:4px;flex:none;align-items:center}.vgroup{width:34px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:11px}.vgroup strong{white-space:nowrap}.vgroup span{font-size:11px}.vgroup input{writing-mode:vertical-lr;direction:rtl;appearance:slider-vertical;-webkit-appearance:slider-vertical;width:22px;height:115px;min-height:0;max-height:115px;margin:0;touch-action:none;accent-color:#7bdacb}.hint{font-size:12px;color:#d6e8ed;margin:5px 0 10px}@media(max-width:480px){main{padding:8px}.panel{padding:10px}.vgroup{width:30px}.ridge-vcontrols{gap:2px}}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;&lt;h1&gt;写真稜線を抽出・修正｜一点から新しい稜線を追跡&lt;/h1&gt;&lt;p&gt;画像の空と山の境界を推定します。遠景モードは左側の霞んだ山の弱い境界を広い範囲の色・明度差から補強します。写真を選ぶと自動抽出します。確信の低い区間は自動的に非表示にします（確信度は推定スコアで、正解確率ではありません）。全体が違う場合は「新しい稜線」モードで正しい稜線を一点タップ。以後は「部分修正」モードで必要な箇所をタップできます。&lt;/p&gt;&lt;div class=&quot;panel&quot;&gt;&lt;label&gt;写真を選択 &lt;input type=&quot;file&quot; id=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;&lt;button id=&quot;run&quot;&gt;自動抽出し直す&lt;/button&gt;&lt;button id=&quot;newMode&quot;&gt;新しい稜線：一点タップ&lt;/button&gt;&lt;button id=&quot;fixMode&quot;&gt;部分修正&lt;/button&gt;&lt;button id=&quot;undo&quot;&gt;最後の点を戻す&lt;/button&gt;&lt;button id=&quot;clear&quot;&gt;修正点を全消去&lt;/button&gt;&lt;button id=&quot;save&quot;&gt;結果PNG保存&lt;/button&gt;&lt;button id=&quot;csv&quot;&gt;稜線CSV保存&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;panel&quot;&gt;&lt;label&gt;探索開始位置 &lt;input id=&quot;start&quot; type=&quot;range&quot; min=&quot;5&quot; max=&quot;85&quot; value=&quot;25&quot;&gt;&lt;span id=&quot;startV&quot;&gt;25%&lt;/span&gt;&lt;/label&gt;&lt;label&gt;探索終了位置 &lt;input id=&quot;end&quot; type=&quot;range&quot; min=&quot;15&quot; max=&quot;98&quot; value=&quot;85&quot;&gt;&lt;span id=&quot;endV&quot;&gt;85%&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input id=&quot;distant&quot; type=&quot;checkbox&quot; checked&gt;遠景の弱い稜線を強調&lt;/label&gt;&lt;label&gt;遠景領域（写真左から） &lt;input id=&quot;farWidth&quot; type=&quot;range&quot; min=&quot;10&quot; max=&quot;90&quot; value=&quot;55&quot;&gt;&lt;span id=&quot;farWidthV&quot;&gt;55%&lt;/span&gt;&lt;/label&gt;&lt;label&gt;遠景の強調度 &lt;input id=&quot;farBoost&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;10&quot; value=&quot;6&quot;&gt;&lt;span id=&quot;farBoostV&quot;&gt;6&lt;/span&gt;&lt;/label&gt;&lt;label&gt;雲の除外強度 &lt;input id=&quot;cloud&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;10&quot; value=&quot;6&quot;&gt;&lt;span id=&quot;cloudV&quot;&gt;6&lt;/span&gt;&lt;/label&gt;&lt;label&gt;滑らかさ &lt;input id=&quot;smooth&quot; type=&quot;range&quot; min=&quot;1&quot; max=&quot;12&quot; value=&quot;5&quot;&gt;&lt;span id=&quot;smoothV&quot;&gt;5&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;hideLow&quot; checked&gt;不明瞭な部分を自動で消す&lt;/label&gt;&lt;label&gt;判定の厳しさ &lt;input id=&quot;strict&quot; type=&quot;range&quot; min=&quot;1&quot; max=&quot;10&quot; value=&quot;5&quot;&gt;&lt;span id=&quot;strictV&quot;&gt;5&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;line&quot; checked&gt;推定稜線&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;photo&quot; checked&gt;写真を表示&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;panel&quot; style=&quot;border:1px solid #72dcca&quot;&gt;&lt;b&gt;稜線に沿った探索範囲（新機能）&lt;/b&gt;&lt;p style=&quot;font-size:.9em&quot;&gt;まず自動抽出し、正しい山の稜線を2〜4点タップしてください。「探索帯を再計算」で、点と稜線の形に沿って上下の探索範囲を変えます。&lt;/p&gt;&lt;label&gt;&lt;input id=&quot;adaptive&quot; type=&quot;checkbox&quot; checked&gt; 形状追従の探索帯を使用&lt;/label&gt;&lt;label&gt;探索帯の半幅 &lt;input id=&quot;bandWidth&quot; type=&quot;range&quot; min=&quot;10&quot; max=&quot;110&quot; value=&quot;38&quot;&gt;&lt;span id=&quot;bandWidthV&quot;&gt;38px&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input id=&quot;bandPreview&quot; type=&quot;checkbox&quot; checked&gt; 探索帯の上下限を表示（黄色破線）&lt;/label&gt;&lt;button id=&quot;refineBand&quot; type=&quot;button&quot;&gt;探索帯を再計算&lt;/button&gt;&lt;button id=&quot;clearBand&quot; type=&quot;button&quot;&gt;探索帯を解除&lt;/button&gt;&lt;div id=&quot;bandMsg&quot; style=&quot;font-size:.9em;color:#c8e7e6&quot;&gt;黄色破線は探索範囲です。正解の稜線ではありません。&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ridge-layout&quot;&gt;&lt;div class=&quot;ridge-photo&quot;&gt;&lt;canvas id=&quot;canvas&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div class=&quot;ridge-vcontrols&quot;&gt;&lt;div class=&quot;vgroup&quot;&gt;&lt;strong style=&quot;color:#ffcd56&quot;&gt;開始&lt;/strong&gt;&lt;input aria-label=&quot;探索開始位置&quot; id=&quot;vStart&quot; type=&quot;range&quot; min=&quot;5&quot; max=&quot;85&quot; value=&quot;25&quot; orient=&quot;vertical&quot;&gt;&lt;span id=&quot;vStartText&quot;&gt;25%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;vgroup&quot;&gt;&lt;strong style=&quot;color:#ff6d8c&quot;&gt;終了&lt;/strong&gt;&lt;input aria-label=&quot;探索終了位置&quot; id=&quot;vEnd&quot; type=&quot;range&quot; min=&quot;15&quot; max=&quot;98&quot; value=&quot;85&quot; orient=&quot;vertical&quot;&gt;&lt;span id=&quot;vEndText&quot;&gt;85%&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;写真上の黄色線＝探索開始位置、桃色線＝探索終了位置。右側の縦スライダーを上下して調整できます。&lt;/p&gt;&lt;div class=&quot;panel stats&quot; id=&quot;status&quot;&gt;写真を読み込むと自動解析します。全体が間違っていたら「新しい稜線：一点タップ」を選んで、正しい輪郭をタップしてください。&lt;/div&gt;&lt;p&gt;&lt;small&gt;注意：非表示判定はエッジ強度と他の候補との差に基づく暫定的な指標です。正しい稜線も消えたり、誤った線が残る場合があります。これは機械学習なしの試作版です。霞、雲、樹木、山の重なりがある写真では誤抽出する可能性があります。遠景強調は弱い色差・広いスケールの明度差を使いますが、雲も強調される場合があります。雲の除外は推定であり確実な識別ではありません。探索範囲を調整すると改善する場合があります。写真データは端末内で処理し、サーバーには送信しません。&lt;/small&gt;&lt;/p&gt;&lt;/main&gt;&lt;script&gt;
@@ -293,7 +293,7 @@ $('installApp').onclick=async()=>{
 };
 updateInstallButton();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-function settings(open){if(open)$('heightBar').hidden=true;$('sheet').hidden=!open;if(open){for(const section of document.querySelectorAll('#sheet > .pref'))section.open=false;$('sheet').scrollTop=0;}$('settings').setAttribute('aria-expanded',String(open));(open?$('dismiss'):$('settings')).focus()}
+function settings(open){if(open)opticStatus();if(open)$('heightBar').hidden=true;$('sheet').hidden=!open;if(open){for(const section of document.querySelectorAll('#sheet > .pref'))section.open=false;$('sheet').scrollTop=0;}$('settings').setAttribute('aria-expanded',String(open));(open?$('dismiss'):$('settings')).focus()}
 $('settings').onclick=()=>settings(true);$('dismiss').onclick=()=>settings(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)settings(false)});function norm(a){return (a%360+360)%360}function delta(a,b){return norm(a-b+180)-180}function forward(lat,lon,bearing,dist){const d=dist/6371,a=bearing*RAD,p=lat*RAD,l=lon*RAD,p2=Math.asin(Math.sin(p)*Math.cos(d)+Math.cos(p)*Math.sin(d)*Math.cos(a)),l2=l+Math.atan2(Math.sin(a)*Math.sin(d)*Math.cos(p),Math.cos(d)-Math.sin(p)*Math.sin(p2));return [p2/RAD,l2/RAD]}
 function tileXY(lat,lon,z){lon=((lon+180)%360+360)%360-180;const n=2**z;return {x:(lon+180)/360*n,y:(1-Math.asinh(Math.tan(lat*RAD))/Math.PI)/2*n}}
@@ -1031,6 +1031,7 @@ function orientation(e) {
     pitch = stableAxis(pitch, filteredPose.pitch, preset.threshold);
     roll = delta(stableAxis(roll, filteredPose.roll, preset.threshold), 0);
   }
+  if(opticSession)opticMeter();
   if(lift)liftSample(e,now,source);
   if(calibration?.done)$('calCompare').textContent='開始時 '+calibration.before+'° ／ 現在 '+(Math.round(norm(heading))%360)+'°';
   hasSensor = true;
@@ -1039,6 +1040,175 @@ function orientation(e) {
   draw();
 }
 let lensKey = '';
+// Pixel coordinates use the full video frame, long side normalized to 320.
+function opticAxes(h,p,r){
+  h*=RAD;p*=RAD;r*=RAD;
+  const c=Math.cos,s=Math.sin,F=[s(h)*c(p),s(p),c(h)*c(p)],X=[c(h),0,-s(h)],Y=[s(h)*s(p),-c(p),c(h)*s(p)];
+  return [X.map((x,i)=>x*c(r)-Y[i]*s(r)),Y.map((y,i)=>y*c(r)+X[i]*s(r)),F];
+}
+function opticRotation(a,b){return b.map(row=>a.map(col=>dot3(row,col)))}
+function opticMap(m,x,y,k){
+  const [f,c,d]=k,u=x-c,v=y-d,z=m[2][0]*u+m[2][1]*v+m[2][2]*f;
+  if(z<.1*f)return [9999,9999];
+  return [c+f*(m[0][0]*u+m[0][1]*v+m[0][2]*f)/z,d+f*(m[1][0]*u+m[1][1]*v+m[1][2]*f)/z];
+}
+function opticCorners(im,w,h){
+  const pts=[];
+  for(let y=9;y<h-9;y+=2)for(let x=9;x<w-9;x+=2){
+    let a=0,b=0,c=0;
+    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+      const n=(y+i)*w+x+j,u=im[n+1]-im[n-1],v=im[n+w]-im[n-w];
+      a+=u*u;b+=u*v;c+=v*v;
+    }
+    const score=a+c-Math.hypot(a-c,2*b);
+    if(score>1500)pts.push({x,y,score});
+  }
+  const out=[];
+  for(const p of pts.sort((a,b)=>b.score-a.score)){
+    if(!out.some(q=>(q.x-p.x)**2+(q.y-p.y)**2<17**2))out.push(p);
+    if(out.length===72)break;
+  }
+  return out;
+}
+function opticMatch(s,im,pose){
+  const {w,h,base,pts}=s,m=opticRotation(base.axes,pose.axes),pairs=[];
+  const ang=delta(pose.r,base.r)*RAD,C=Math.cos(ang),S=Math.sin(ang);
+  for(const {x,y} of pts){
+    const offsets=[],vals=[];
+    for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){
+      offsets.push(Math.round(j*C-i*S)+w*Math.round(i*C+j*S));vals.push(base.im[(y+i)*w+x+j]);
+    }
+    const n=vals.length,mean=vals.reduce((a,b)=>a+b)/n;
+    for(let i=0;i<n;i++)vals[i]-=mean;
+    const power=dot3(vals,vals);if(power<800)continue;
+    const [a,b]=opticMap(m,x-w/2,y-h/2,[s.f,0,0]);
+    const X=Math.round(a+w/2),Y=Math.round(b+h/2);
+    let best=.76,bx,by;const scores=[];
+    for(let v=Math.max(8,Y-26);v<=Math.min(h-9,Y+26);v++)
+    for(let u=Math.max(8,X-26);u<=Math.min(w-9,X+26);u++){
+      let sum=0,sq=0,cross=0;const pos=v*w+u;
+      for(let j=0;j<n;j++){const z=im[pos+offsets[j]];sum+=z;sq+=z*z;cross+=vals[j]*z;}
+      const score=cross/Math.sqrt(power*Math.max(1,sq-sum*sum/n));
+      if(score>.70)scores.push([u,v,score]);
+      if(score>best){best=score;bx=u;by=v;}
+    }
+    if(bx===undefined||scores.some(([u,v,q])=>q>best-.055&&(u-bx)**2+(v-by)**2>16))continue;
+    pairs.push({x:x-w/2,y:y-h/2,u:bx-w/2,v:by-h/2,m,id:x+y*w});
+  }
+  return pairs;
+}
+function opticError(p,k){
+  const [x,y]=opticMap(p.m,p.x,p.y,k);
+  return Math.hypot(x-p.u,y-p.v);
+}
+function opticFit(groups,start,w,h){
+  const keys=[...new Set(groups.flat().map(p=>p.id))];
+  const held=new Set(keys.filter((_,i)=>i%4===0));
+  const train=groups.flat().filter(p=>!held.has(p.id)),test=groups.flat().filter(p=>held.has(p.id));
+  if(train.length<30||test.length<9||keys.length<18)return null;
+  const med=a=>a.sort((x,y)=>x-y)[a.length>>1];
+  const loss=k=>train.reduce((a,p)=>a+Math.min(30,opticError(p,k)),0);
+  let k=start.slice(),score=loss(k);
+  for(let scale=1;scale>.009;scale/=2){
+    for(let pass=0;pass<12;pass++){
+      let improved=false;
+      for(let i=0;i<3;i++)for(const sign of [-1,1]){
+        const q=k.slice();q[i]+=sign*scale*[24,5,5][i];
+        if(q[0]<100||q[0]>520||Math.abs(q[1])>w*.08||Math.abs(q[2])>h*.08)continue;
+        const v=loss(q);if(v<score){score=v;k=q;improved=true;}
+      }
+      if(!improved)break;
+    }
+  }
+  const before=med(test.map(p=>opticError(p,start))),after=med(test.map(p=>opticError(p,k)));
+  if(groups.some(g=>g.filter(p=>opticError(p,k)<4).length<8)||after>3.5||Math.abs(k[1])>=w*.075||Math.abs(k[2])>=h*.075)return null;
+  return {k,before,after,ok:after+.25<before&&after<before*.9,count:test.length};
+}
+let opticProfile=null,opticSession=null;
+function opticKey(){return lensKey+':optic-v1'}
+function opticActive(){
+  const v=$('camera'),p=opticProfile;
+  return p&&p.sw===v.videoWidth&&p.sh===v.videoHeight?p:null;
+}
+function opticStatus(){
+  $('opticState').textContent=opticActive()?'自動校正を適用中です。手動の画角・回転中心を使うには解除してください。':opticProfile?'映像サイズが異なるため手動設定を使用中です。':'遠くの景色を5方向で撮影し、画角と光学中心を測ります。';
+  $('opticOff').hidden=!opticProfile;
+  for(const id of ['fov','measureScale','measureYaw','measureYaw90','measurePivot','pivotX','pivotY','resetPivot'])$(id).disabled=!!opticActive();
+}
+function opticLoad(){
+  opticProfile=null;
+  try{const p=JSON.parse(localStorage.getItem(opticKey()));if(p?.k?.length===3&&p.k.every(Number.isFinite)&&p.k[0]>=100&&p.k[0]<=520&&p.scale>0)opticProfile=p;}catch{}
+  opticStatus();
+}
+$('opticOff').onclick=()=>{
+  try{localStorage.removeItem(opticKey());}catch{}
+  opticProfile=null;opticStatus();draw();say('以前の画角と回転中心に戻しました。');
+};
+function opticGuide(msg){
+  const s=opticSession,i=s.base?s.groups.length+1:0;
+  $('opticTitle').textContent='カメラ自動校正　'+(i+1)+' / 5';
+  $('opticText').textContent=msg||['遠くの建物や山肌を広く入れ、正面で静止してください。','正面から右へ約10°向けて静止','正面から左へ約10°向けて静止','正面から上へ約10°向けて静止','正面に戻し、左右どちらかに約25°傾けて静止'][i];
+}
+function opticBegin(){
+  $('opticMeter').textContent='';
+  const v=$('camera'),sw=v.videoWidth,sh=v.videoHeight;
+  const w=Math.round(320*sw/Math.max(sw,sh)),h=Math.round(320*sh/Math.max(sw,sh));
+  opticSession={sw,sh,w,h,groups:[],key:opticKey(),f:opticActive()?.k[0]||160/Math.tan(+$('fov').value*RAD/2),angle:window.screen.orientation?.angle??0};
+  $('opticTake').hidden=false;$('opticSave').hidden=true;$('opticCount').textContent='同じ場所で撮影してください。画像は保存しません。';opticGuide();
+}
+$('opticStart').onclick=()=>{
+  settings(false);
+  if(!cameraPoseReady()||!lensKey){say('ライブ映像とセンサー追従を開始してください。');return;}
+  if(+$('zoom').value!==1){say('ズームを1.0倍に戻してから開始してください。');return;}
+  opticBegin();$('opticDlg').showModal();
+};
+$('opticDlg').onclose=()=>{opticSession=null;};
+$('opticCancel').onclick=()=>$('opticDlg').close();
+$('opticAgain').onclick=opticBegin;
+$('opticTake').onclick=()=>{
+  const s=opticSession,v=$('camera'),{sw,sh,w,h,base}=s;
+  if(!cameraPoseReady()||v.videoWidth!==sw||v.videoHeight!==sh||s.angle!==(window.screen.orientation?.angle??0)||s.key!==opticKey())return opticGuide('映像や画面の向きが変わりました。最初からやり直してください。');
+  if(performance.now()-lastMotionTime<350&&quietSince===null)return opticGuide('手を止めてからもう一度撮影してください。');
+  const pose={h:heading,p:pitch,r:roll,axes:opticAxes(heading,pitch,roll)};
+  if(!base&&Math.abs(roll)>12)return opticGuide('端末をまっすぐにして正面を撮影してください。');
+  if(base){
+    const x=delta(heading,base.h),y=pitch-base.p,r=Math.abs(delta(roll,base.r)),i=s.groups.length;
+    const ok=i<2?x*(i?-1:1)>=6&&Math.abs(x)<=15&&Math.abs(y)<5&&r<7:i===2?y>=6&&y<=15&&Math.abs(x)<6&&r<7:r>=17&&r<=36&&Math.abs(x)<6&&Math.abs(y)<6;
+    if(!ok){opticGuide();$('opticCount').textContent='正面から　右 '+x.toFixed(0)+'°　上 '+y.toFixed(0)+'°　傾き '+r.toFixed(0)+'°';return;}
+  }
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const ctx=cv.getContext('2d');ctx.drawImage(v,0,0,w,h);
+  const rgba=ctx.getImageData(0,0,w,h).data,im=new Uint8Array(w*h);
+  for(let i=0;i<im.length;i++)im[i]=(rgba[4*i]+2*rgba[4*i+1]+rgba[4*i+2])/4;
+  if(!base){
+    s.pts=opticCorners(im,w,h);
+    if(s.pts.length<24)return opticGuide('目印が少ないため、模様や角の多い遠景を選んでください。');
+    s.base={...pose,im};$('opticCount').textContent='特徴点 '+s.pts.length+'個を記録';
+  }else{
+    const pairs=opticMatch(s,im,pose);
+    if(pairs.length<12){opticGuide();$('opticCount').textContent='一致 '+pairs.length+'点。少し正面寄りで再撮影してください。';return;}
+    s.groups.push(pairs);$('opticCount').textContent='一致 '+pairs.length+'点';
+  }
+  if(s.groups.length<4){opticGuide();return;}
+  const result=opticFit(s.groups,opticActive()?.k||[s.f,0,0],w,h);
+  $('opticMeter').textContent='';$('opticTake').hidden=true;$('opticTitle').textContent='校正結果';
+  if(!result){$('opticText').textContent='一致が不十分です。遠景を選び、各方向で静止して再測定してください。設定は変更していません。';return;}
+  const {before,after,k,ok,count}=result;
+  $('opticCount').textContent='検証 '+count+'組のずれ（中央値・長辺320px換算） '+before.toFixed(1)+' → '+after.toFixed(1)+' px';
+  $('opticText').textContent=ok?'長辺画角 '+(2*Math.atan(160/k[0])/RAD).toFixed(1)+'°　中心のずれ 横 '+k[1].toFixed(1)+' / 縦 '+k[2].toFixed(1)+' px。透視投影で表示します。':'十分な改善がありません。設定は変更していません。';
+  if(ok){s.result={k,sw,sh,scale:+$('ridgeScale').value};$('opticSave').hidden=false;}
+};
+$('opticSave').onclick=()=>{
+  const s=opticSession;if(!s?.result||s.key!==opticKey())return;
+  try{localStorage.setItem(opticKey(),JSON.stringify(s.result));}catch{$('opticText').textContent='保存できませんでした。';return;}
+  opticProfile=s.result;opticStatus();$('opticDlg').close();draw();say('自動校正を適用しました。山頂との重なりを確認してください。');
+};
+function opticMeter(){
+  const s=opticSession;
+  if(!s?.base||s.groups.length>=4)return;
+  $('opticMeter').textContent='右 '+delta(heading,s.base.h).toFixed(0)+'°　上 '+(pitch-s.base.p).toFixed(0)+'°　傾き '+Math.abs(delta(roll,s.base.r)).toFixed(0)+'°';
+}
+
 let horizontalRatio=1, verticalRatio=1;
 async function openCamera(deviceId) {
   const video = $('camera');
@@ -1075,7 +1245,7 @@ async function openCamera(deviceId) {
   $('ridgeScale').value = ridgeScale;
   $('ridgeValue').textContent = ridgeScale.toFixed(2) + '倍';
   $('fov').value = calibration;
-  $('fovVal').textContent = calibration + '°';
+  $('fovVal').textContent = calibration + '°';opticLoad();
   $('zoom').value = 1;
   updateZoom();
   const menu = $('lens');
@@ -1133,6 +1303,8 @@ $('fov').addEventListener('change', () => {
 // object-fit: cover scales both source axes by the larger display ratio.
 function displayFocal(width, height, sourceWidth, sourceHeight, longFov) {
   const cover = Math.max(width / sourceWidth, height / sourceHeight);
+  const profile=opticActive();
+  if(profile)return profile.k[0]*Math.max(sourceWidth,sourceHeight)*cover/320/profile.scale;
   return Math.max(sourceWidth, sourceHeight) * cover / (2 * Math.tan(longFov * RAD / 2));
 }
 let shot = null, rollCorrection = 0;
@@ -1658,12 +1830,27 @@ $('applyMatch').onclick=()=>liveAgain(true);
 $('cancelMatch').onclick=()=>liveAgain(false);
 
 function pivotOffset(w,h,bank,z=1){
+  const prof=opticActive();
+  if(prof){
+    const factor=Math.max(w/prof.sw,h/prof.sh)*Math.max(prof.sw,prof.sh)*z/320;
+    return [prof.k[1]*factor,prof.k[2]*factor];
+  }
   const unit=Math.min(w,h)*z/100, x=Number($('pivotX').value)*unit, y=Number($('pivotY').value)*unit;
   const c=Math.cos(bank*RAD), sn=Math.sin(bank*RAD);
   return [x*(1-c)+y*sn,y*(1-c)-x*sn];
 }
 function makeProject(w,h,current,currentPitch,degrees,ridgeFocal,offsetX=0,offsetY=0,xRatio=horizontalRatio,yRatio=verticalRatio){
   const c=Math.cos(degrees*RAD), sn=Math.sin(degrees*RAD);
+  if(opticActive()){
+    const p=currentPitch*RAD,sp=Math.sin(p),cp=Math.cos(p);
+    return (bearing,elevation)=>{
+      const a=(bearing-current)*RAD,e=elevation*RAD,ce=Math.cos(e),se=Math.sin(e),forward=ce*Math.cos(a);
+      const depth=cp*forward+sp*se;
+      if(depth<.05)return null;
+      const x=ridgeFocal*ce*Math.sin(a)/depth,y=ridgeFocal*(sp*forward-cp*se)/depth;
+      return [w/2+offsetX+x*c-y*sn,h/2+offsetY+x*sn+y*c];
+    };
+  }
   return function project(bearing,elevation,unwrapped=false){
     const yaw=unwrapped ? bearing-current : delta(bearing,current);
     // Use constant angular spacing so panning translates the same ridge profile.
@@ -1724,7 +1911,7 @@ $('dirSave').onclick=()=>{
   const center=alignedView(rect.width,rect.height,heading+Number($('az').value),pitch,bank,f);
   const pivot=pivotOffset(rect.width,rect.height,bank);
   const local=rotateShift(...pivot,-bank);
-  const error=delta(peak.bearing,center.bearing-local.x/(f*horizontalRatio*RAD));
+  const error=delta(peak.bearing,center.bearing-(opticActive()?Math.atan2(local.x,f*Math.cos(center.pitch*RAD)-local.y*Math.sin(center.pitch*RAD))/RAD:local.x/(f*horizontalRatio*RAD)));
   if(singlePeakMode){
     sessionOffset=delta(error,directionError(heading));
     draw();$('dirDialog').close();say(peak.name+'に合わせました。今回の方位補正 '+sessionOffset.toFixed(1)+'°');return;
@@ -1738,8 +1925,8 @@ $('dirSave').onclick=()=>{
 function alignedView(w,h,az,el,bank,focal){
   const offset=screenShift(w,h);
   const local=rotateShift(offset.x,offset.y,-bank);
-  return {bearing:norm(az-local.x/(focal*horizontalRatio*RAD)),
-          pitch:el+local.y/(focal*verticalRatio*RAD)};
+  return {bearing:norm(az-local.x/(focal*(opticActive()?1:horizontalRatio)*RAD)),
+          pitch:el+local.y/(focal*(opticActive()?1:verticalRatio)*RAD)};
 }
 function draw(){const cv=$('overlay'),rect=$('view').getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const c=cv.getContext('2d');c.clearRect(0,0,w,h);const fov=+$('fov').value,az=+$('az').value,el=+$('el').value;const video=$('camera');
 const focal=displayFocal(w,h,shot?.sourceWidth||video.videoWidth||w,shot?.sourceHeight||video.videoHeight||h,fov);
