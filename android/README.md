@@ -1,10 +1,10 @@
-# AR山ナビ Android 1.0
+# AR山ナビ Android 1.1
 
 Android 10以上、最新のAndroid System WebView推奨。android ブランチのルートの v6.4 とアイコンをビルド時に内蔵します。main の公開サイトとは別のアプリです。
 
 ## ビルド
 
-Linux、JDK 21、Python 3、Android SDK platform 35、build-tools 35.0.0 を用意します。ANDROID_HOME、KEYSTORE（非公開の署名用 PKCS12 の絶対パス）、AR_PASSWORD（パスワード）を環境変数に設定して、リポジトリルートで bash android/build.sh を実行します。出力先は android/out/MountainAR-1.0.apk です。署名鍵やパスワードはコミットしないでください。更新時は同じ鍵を使用し、versionCode を増やしてください。
+Linux、JDK 21、Python 3、Android SDK platform 35、build-tools 35.0.0 を用意します。ANDROID_HOME、KEYSTORE（非公開の署名用 PKCS12 の絶対パス）、AR_PASSWORD（パスワード）を環境変数に設定して、リポジトリルートで bash android/build.sh を実行します。出力先は android/out/MountainAR-1.1.apk です。署名鍵やパスワードはコミットしないでください。更新時は同じ鍵を使用し、versionCode を増やしてください。
 
 ## 実機確認
 

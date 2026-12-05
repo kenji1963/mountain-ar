@@ -13,5 +13,5 @@ java com.sun.tools.javac.Main -source 8 -target 8 -bootclasspath "$bt/core-lambd
 "$bt/d8" --min-api 29 --lib "$jar" --output out/dex out/classes/jp/kenji1963/mountainar/*.class
 python3 -c "import zipfile;zipfile.ZipFile('out/app.apk','a').write('out/dex/classes.dex','classes.dex')"
 "$bt/zipalign" -f 4 out/app.apk out/aligned.apk
-"$bt/apksigner" sign --ks "$KEYSTORE" --ks-pass env:AR_PASSWORD --out out/MountainAR-1.0.apk out/aligned.apk
-"$bt/apksigner" verify --verbose out/MountainAR-1.0.apk
+"$bt/apksigner" sign --ks "$KEYSTORE" --ks-pass env:AR_PASSWORD --out out/MountainAR-1.1.apk out/aligned.apk
+"$bt/apksigner" verify --verbose out/MountainAR-1.1.apk

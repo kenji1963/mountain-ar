@@ -31,10 +31,31 @@ public class MainActivity extends Activity implements SensorEventListener {
   mag=sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
   raw=sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD_UNCALIBRATED);
   gyro=sm.getDefaultSensor(Sensor.TYPE_GYROSCOPE);
-  web=new WebView(this);setContentView(web);
-  web.setOnApplyWindowInsetsListener((v,i)->{
-   v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i;
+  // Keep the entire WebView viewport, including fixed-position controls,
+  // within the safe area. WebView itself may ignore View padding.
+  if(Build.VERSION.SDK_INT>=30)getWindow().setDecorFitsSystemWindows(false);
+  android.widget.FrameLayout frame=new android.widget.FrameLayout(this);
+  frame.setBackgroundColor(0xff102633);
+  web=new WebView(this);
+  frame.addView(web,new android.widget.FrameLayout.LayoutParams(-1,-1));
+  frame.setOnApplyWindowInsetsListener((v,i)->{
+   if(Build.VERSION.SDK_INT>=30){
+    int bars=WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout();
+    android.graphics.Insets safe=i.getInsetsIgnoringVisibility(bars);
+    int bottom=Math.max(safe.bottom,i.getInsets(WindowInsets.Type.ime()).bottom);
+    v.setPadding(safe.left,safe.top,safe.right,bottom);
+    return WindowInsets.CONSUMED;
+   }
+   android.graphics.Insets sys=i.getSystemWindowInsets();
+   DisplayCutout cut=i.getDisplayCutout();
+   v.setPadding(Math.max(sys.left,cut==null?0:cut.getSafeInsetLeft()),
+     Math.max(sys.top,cut==null?0:cut.getSafeInsetTop()),
+     Math.max(sys.right,cut==null?0:cut.getSafeInsetRight()),
+     Math.max(sys.bottom,cut==null?0:cut.getSafeInsetBottom()));
+   return i.consumeSystemWindowInsets().consumeDisplayCutout();
   });
+  setContentView(frame);
+  frame.post(frame::requestApplyInsets);
   WebSettings cfg=web.getSettings();
   cfg.setJavaScriptEnabled(true);cfg.setDomStorageEnabled(true);cfg.setGeolocationEnabled(true);
   cfg.setAllowFileAccess(false);cfg.setAllowContentAccess(false);cfg.setMediaPlaybackRequiresUserGesture(false);
