@@ -87,13 +87,12 @@ public class MainActivity extends Activity implements SensorEventListener {
     cb.invoke(origin,local(origin)&&(allowed(ACCESS_COARSE_LOCATION)||allowed(ACCESS_FINE_LOCATION)),false);
    }
   });
-  if(!allowed(CAMERA)||!allowed(ACCESS_COARSE_LOCATION))requestPermissions(new String[]{CAMERA,ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION},7);
-  else load();
+  load();
  }
  void load(){web.loadUrl(HOME+"index.html");}
  public void onRequestPermissionsResult(int code,String[] names,int[] results){
   super.onRequestPermissionsResult(code,names,results);
-  if(code==7){if(!allowed(CAMERA))message("端末の設定からカメラを許可してください");load();}
+  if(code==7)web.evaluateJavascript("window.arPermissionResult("+allowed(CAMERA)+")",null);
  }
  protected void onResume(){
   super.onResume();web.onResume();resumed=true;
@@ -118,6 +117,11 @@ public class MainActivity extends Activity implements SensorEventListener {
   web.evaluateJavascript("window.arReading&&window.arReading("+matrix+","+(t-mt<220000000L?magnetic:"null")+","+uncal+","+(t-gt<150000000L?rate:"null")+")",null);
  }
  public class Bridge {
+  @JavascriptInterface public boolean arPermissions(){
+   if(allowed(CAMERA)&&allowed(ACCESS_COARSE_LOCATION))return true;
+   runOnUiThread(()->requestPermissions(new String[]{CAMERA,ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION},7));
+   return false;
+  }
   @JavascriptInterface public boolean rotation(){return rot!=null;}
   @JavascriptInterface public boolean compass(){return mag!=null;}
   @JavascriptInterface public boolean gyroscope(){return gyro!=null;}

@@ -2,6 +2,39 @@
 const dlg=$('summit'),sky=$('summitSky'),status=$('summitStatus'),query=$('summitQuery');
 const peaks=[['飯盛山（長野）',HOME.lat,HOME.lon,HOME.h],...peakCatalog];
 let seq=0,data=null,az=0,span=90,tilt=0,drag=null,last=-1;
+let follow=true,seen=0,filtered=null,flat=false,lastPaint=0,watch=0;
+function setFollow(on){
+ follow=on;filtered=null;seen=0;flat=false;
+ $('summitFollow').setAttribute('aria-pressed',String(on));
+ $('summitFollow').textContent=on?'方位 ON':'方位 OFF';
+ clearTimeout(watch);
+ if(on)watch=setTimeout(stale,2500);
+}
+function stale(){
+ if(!data||!follow||!dlg.open)return;
+ const delay=performance.now()-seen;
+ if(!seen||delay>2000){setFollow(false);paint();status.textContent='方位が取れません。指で操作できます';}
+ else watch=setTimeout(stale,2200-delay);
+}
+$('summitFollow').onclick=()=>{if(data){setFollow(!follow);paint();}};
+window.summitReading=r=>{
+ if(!dlg.open||!data||!follow||drag)return;
+ const now=performance.now();
+ // Upright: rear optical axis. Flat: visual top edge of the display.
+ const a=(window.screen.orientation?.angle||0)*RAD;
+ const horizontal=Math.hypot(r[2],r[5]);
+ flat=horizontal<(flat?.53:.35);
+ const east=flat?r[0]*Math.sin(a)+r[1]*Math.cos(a):-r[2];
+ const north=flat?r[3]*Math.sin(a)+r[4]*Math.cos(a):-r[5];
+ if(!(Math.hypot(east,north)>.1))return;
+ const raw=norm(Math.atan2(east,north)/RAD);
+ const dt=Math.max(0,now-seen);
+ filtered=filtered===null||dt>1000?raw:norm(filtered+delta(raw,filtered)*(1-Math.exp(-dt/135)));
+ const first=!seen;seen=now;
+ if(first||(now-lastPaint>=45&&Math.abs(delta(filtered,az))>.18)){
+  az=filtered;lastPaint=now;paint();
+ }
+};
 function pickButton(i,short){
  const [name,lat,lon,h]=peaks[i],b=document.createElement('button');
  b.textContent=short||name+'　'+h+' m';
@@ -16,7 +49,7 @@ function list(){
  if(ids.length>80)$('summitTotal').textContent+='（先頭80件）';
 }
 function pick(){
- ++seq;data=null;drag=null;$('summitName').textContent='山頂展望';$('summitPick').hidden=false;$('summitView').hidden=true;
+ clearTimeout(watch);++seq;data=null;drag=null;$('summitName').textContent='山頂展望';$('summitPick').hidden=false;$('summitView').hidden=true;
  const fav=$('summitFav');fav.replaceChildren();
  if(last>=0)fav.append(pickButton(last,'前回・'+peaks[last][0]));
  for(const n of ['飯盛山','赤岳','筑波山','石鎚山','富士山']){
@@ -26,7 +59,7 @@ function pick(){
 }
 function open(){settings(false);query.value='';pick();dlg.showModal();}
 $('summitLaunch').onclick=$('summitMenu').onclick=open;
-$('summitClose').onclick=()=>dlg.close();dlg.onclose=()=>{seq++;data=null;drag=null;};
+$('summitClose').onclick=()=>dlg.close();dlg.onclose=()=>{clearTimeout(watch);seq++;data=null;drag=null;};
 $('summitBack').onclick=pick;query.oninput=list;
 async function show(i){
  const job=++seq,[name,lat,lon,h]=peaks[i],site={name,lat,lon,h};
@@ -49,7 +82,7 @@ async function show(i){
   }
   if(seq!==job)return;
   const names=visiblePeaks(site,rings);data={bands,names};last=i;
-  az=names.length?names[0].bearing:0;tilt=bands[0].line[Math.round(az*2)%720]-1;paint();
+  setFollow(true);az=names.length?names[0].bearing:0;tilt=bands[0].line[Math.round(az*2)%720]-1;paint();
  }catch(e){if(seq===job)status.textContent='地形を取得できません。通信または保存山域を確認し「山を変更」から再選択してください。';}
 }
 function paint(){
@@ -60,7 +93,7 @@ function paint(){
  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#548eb9');g.addColorStop(.62,'#e4f0eb');g.addColorStop(1,'#9bbab9');c.fillStyle=g;c.fillRect(0,0,w,h);
  if(!data)return;
  const px=w/span,py=Math.min(px*2.4,h/21),Y=a=>h*.53+(tilt-a)*py;
- status.textContent=['北','北東','東','南東','南','南西','西','北西'][Math.round(norm(az)/45)%8]+' '+Math.round(norm(az))%360+'°　展望図・半径100 km　左右にスワイプ';
+ status.textContent=['北','北東','東','南東','南','南西','西','北西'][Math.round(norm(az)/45)%8]+' '+Math.round(norm(az))%360+'°　展望図　'+(follow?(seen?(flat?'画面上端の向き':'スマホの向き'):'方位取得中…'):'指で見回す');
  function height(line,x){const a=2*norm(az+(x-w/2)/px),i=Math.floor(a);return line[i]+(line[(i+1)%720]-line[i])*(a-i);}
  data.bands.forEach(({line},i)=>{
   c.beginPath();c.moveTo(0,h);for(let x=0;x<=w;x++)c.lineTo(x,Y(height(line,x)));c.lineTo(w,h);c.closePath();
@@ -80,9 +113,9 @@ function paint(){
  }
 }
 sky.onpointerdown=e=>{if(!data)return;sky.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,az,tilt};};
-sky.onpointermove=e=>{if(!drag)return;az=norm(drag.az+(drag.x-e.clientX)*span/sky.clientWidth);tilt=Math.max(-40,Math.min(25,drag.tilt+(e.clientY-drag.y)/Math.min(sky.clientWidth/span*2.4,sky.clientHeight/21)));paint();};
+sky.onpointermove=e=>{if(!drag)return;if(follow){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;setFollow(false);}az=norm(drag.az+(drag.x-e.clientX)*span/sky.clientWidth);tilt=Math.max(-40,Math.min(25,drag.tilt+(e.clientY-drag.y)/Math.min(sky.clientWidth/span*2.4,sky.clientHeight/21)));paint();};
 sky.onlostpointercapture=()=>drag=null;
-$('summitNorth').onclick=()=>{az=0;tilt=0;paint();};
+$('summitNorth').onclick=()=>{setFollow(false);az=0;tilt=0;paint();};
 $('summitPlus').onclick=()=>{span=Math.max(15,span/1.5);paint();};
 $('summitMinus').onclick=()=>{span=Math.min(360,span*1.5);paint();};
 new ResizeObserver(paint).observe(sky);

@@ -14,4 +14,8 @@
 #summitSky{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:none}
 #summitStatus{position:absolute;top:9px;left:50%;transform:translateX(-50%);background:#102936e0;color:white;padding:6px 10px;border-radius:10px;font-size:12px;text-align:center;width:max-content;max-width:94%;pointer-events:none}
 #summitTools{position:absolute;bottom:0;left:0;right:0;justify-content:center}
-#summitTools button{min-width:44px;background:#102936ed}
+#summitTools button{min-width:42px;padding:7px 8px;font-size:13px;white-space:nowrap;background:#102936ed}
+
+#summitTools{padding-inline:3px;gap:4px}
+#summit #summitFollow[aria-pressed=true]{background:#adf1d5;color:#102936}
+@media(max-width:335px){#summitTools button{font-size:12px;padding:6px 4px}}
