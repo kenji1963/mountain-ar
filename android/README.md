@@ -1,10 +1,10 @@
-# 峰しるべ Android 1.5
+# 峰しるべ Android 1.6
 
 Android 10以上、最新のAndroid System WebView推奨。android ブランチのルートの v6.4 とアイコンをビルド時に内蔵します。main の公開サイトとは別のアプリです。
 
 ## ビルド
 
-Linux、JDK 21、Python 3、Android SDK platform 35、build-tools 35.0.0 を用意します。ANDROID_HOME、KEYSTORE（非公開の署名用 PKCS12 の絶対パス）、AR_PASSWORD（パスワード）を環境変数に設定して、リポジトリルートで bash android/build.sh を実行します。出力先は android/out/Mineshirube-1.5.apk です。署名鍵やパスワードはコミットしないでください。更新時は同じ鍵を使用し、versionCode を増やしてください。
+Linux、JDK 21、Python 3、Android SDK platform 35、build-tools 35.0.0 を用意します。ANDROID_HOME、KEYSTORE（非公開の署名用 PKCS12 の絶対パス）、AR_PASSWORD（パスワード）を環境変数に設定して、リポジトリルートで bash android/build.sh を実行します。出力先は android/out/Mineshirube-1.6.apk です。署名鍵やパスワードはコミットしないでください。更新時は同じ鍵を使用し、versionCode を増やしてください。
 
 ## 実機確認
 
@@ -21,3 +21,4 @@ Linux、JDK 21、Python 3、Android SDK platform 35、build-tools 35.0.0 を用�
 起動画面の「山頂展望」または設定の「現在地・周辺地図」から開きます。山名を入力して候補を選択し、左右にドラッグして方位を変更します。GPSの観測地点と校正値は変更しません。半径100km、近端250mの標高データによる概略図で、実際の視界や植生、建物は反映されません。あらかじめ山頂を中心に山域を事前保存すると圏外でも利用できます。
 山頂展望は方位追従で始まります。端末を立てると背面方向、水平に置くと画面上端の方向を表示します。ドラッグや「北へ」で手動に切り替わり、「方位 OFF」を押すと再開します。方位は端末の磁北基準のため地図上の真北とのずれがあります。
 方位 ON では端末の背面方向と画面の傾きに合わせて展望図と山名が回転します。ほぼ水平に寝かせたときは画面上端が基準です。
+Android 1.6 では仰角・俯角も追従します。スマホを上に向けると稜線は下へ、下に向けると上へ移動します。画面をほぼ水平に上向きに置いた場合は従来のコンパス表示に切り替わります。

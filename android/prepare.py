@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 s=Path('../index.html').read_text()
 assert 'v6.4' in s
-s=re.sub('<link rel="(?:manifest|apple-touch-icon|icon)"[^>]+>','',s).replace('v6.4','Android 1.5').replace('AR山ナビ','峰しるべ')
+s=re.sub('<link rel="(?:manifest|apple-touch-icon|icon)"[^>]+>','',s).replace('v6.4','Android 1.6').replace('AR山ナビ','峰しるべ')
 s=s.replace("standalone.matches || navigator.standalone===true","true").replace('アプリ情報・インストール','アプリ情報・センサー').replace('<span id="installGuide"','<p id="nativeInfo">Android センサー待機中</p><span id="installGuide"')
 s=s.replace("if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});",'')
 def sub(a,b,v):
@@ -52,7 +52,7 @@ window.arReading=(r,m,u,g)=>{
  const now=performance.now();
  if(now-infoAt>500){
   infoAt=now;
-  $('nativeInfo').textContent='Android 1.5 ／ 姿勢 '+(r?'取得中':'Web方式')+' ／ ジャイロ '+(g?'取得中':'未取得')+' ／ 磁気 '+(m?Math.hypot(...m).toFixed(1)+' μT':'未取得')+' ／ 未校正磁気 XYZ '+(u?u.map(x=>x.toFixed(1)).join(', ')+' μT':'未取得');
+  $('nativeInfo').textContent='Android 1.6 ／ 姿勢 '+(r?'取得中':'Web方式')+' ／ ジャイロ '+(g?'取得中':'未取得')+' ／ 磁気 '+(m?Math.hypot(...m).toFixed(1)+' μT':'未取得')+' ／ 未校正磁気 XYZ '+(u?u.map(x=>x.toFixed(1)).join(', ')+' μT':'未取得');
  }
  if(r)window.summitReading?.(r);
  if(!androidOn)return;

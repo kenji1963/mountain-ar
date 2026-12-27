@@ -3,9 +3,9 @@ const dlg=$('summit'),sky=$('summitSky'),status=$('summitStatus'),query=$('summi
 const peaks=[['飯盛山（長野）',HOME.lat,HOME.lon,HOME.h],...peakCatalog];
 let seq=0,data=null,az=0,span=90,tilt=0,drag=null,last=-1;
 let follow=true,seen=0,filtered=null,flat=false,lastPaint=0,watch=0;
-let bank=0,lastScreen=null,filteredBank=null;
+let filteredPitch=null,bank=0,lastScreen=null,filteredBank=null;
 function setFollow(on){
- bank=0;filteredBank=null;lastScreen=null;
+ bank=0;filteredPitch=null;filteredBank=null;lastScreen=null;
  follow=on;filtered=null;seen=0;flat=false;
  $('summitFollow').setAttribute('aria-pressed',String(on));
  $('summitFollow').textContent=on?'方位 ON':'方位 OFF';
@@ -26,7 +26,10 @@ window.summitReading=r=>{
  const a=(window.screen.orientation?.angle||0)*RAD;
  const horizontal=Math.hypot(r[2],r[5]);
  const wasFlat=flat;
- flat=horizontal<(flat ? .28 : .16);
+ flat=r[8]>0 && horizontal<(flat ? .22 : .12);
+ // The back of the device points along -Z. Gravity is independent of display rotation.
+ const targetPitch=flat?0:Math.atan2(-r[8],horizontal)/RAD;
+ if(!Number.isFinite(targetPitch))return;
  const screenChanged=lastScreen!==a;
  lastScreen=a;
  // Device right/top vertical components, expressed in the displayed screen axes.
@@ -35,15 +38,17 @@ window.summitReading=r=>{
  const targetBank=flat ? 0 : Math.atan2(right,up)/RAD;
  const east=flat?r[0]*Math.sin(a)+r[1]*Math.cos(a):-r[2];
  const north=flat?r[3]*Math.sin(a)+r[4]*Math.cos(a):-r[5];
- if(!(Math.hypot(east,north)>.1))return;
- const raw=norm(Math.atan2(east,north)/RAD);
+ if(!Number.isFinite(east+north))return;
+ const raw=Math.hypot(east,north)<.035?(filtered??az):norm(Math.atan2(east,north)/RAD);
  const dt=Math.max(0,now-seen);
- filtered=filtered===null||dt>1000?raw:norm(filtered+delta(raw,filtered)*(1-Math.exp(-dt/135)));
+ const gain=1-Math.exp(-dt/95);
+ filtered=filtered===null||dt>1000||wasFlat!==flat?raw:norm(filtered+delta(raw,filtered)*gain);
+ filteredPitch=filteredPitch===null||dt>1000||wasFlat!==flat?targetPitch:filteredPitch+(targetPitch-filteredPitch)*gain;
  const first=!seen||screenChanged||wasFlat!==flat||dt>1000;
- filteredBank=first?targetBank:filteredBank+delta(targetBank,filteredBank)*(1-Math.exp(-dt/85));
+ filteredBank=first?targetBank:filteredBank+delta(targetBank,filteredBank)*gain;
  seen=now;
- if(first||(now-lastPaint>=45&&(Math.abs(delta(filtered,az))>.18||Math.abs(delta(filteredBank,bank))>.25))){
-  bank=filteredBank;az=filtered;lastPaint=now;paint();
+ if(first||(now-lastPaint>=45&&(Math.abs(filteredPitch-tilt)>.10||Math.abs(delta(filtered,az))>.18||Math.abs(delta(filteredBank,bank))>.25))){
+  tilt=filteredPitch;bank=filteredBank;az=filtered;lastPaint=now;paint();
  }
 };
 function pickButton(i,short){
@@ -107,9 +112,9 @@ function paint(){
  c.setTransform(d,0,0,d,0,0);c.translate(vw/2,vh/2);c.rotate(angle);c.translate(-w/2,-h/2);
  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#548eb9');g.addColorStop(.62,'#e4f0eb');g.addColorStop(1,'#9bbab9');c.fillStyle=g;c.fillRect(0,0,w,h);
  if(!data)return;
- const px=follow?Math.max(w/360,Math.min(vw,vh)/span):w/span;
- const py=Math.min(px*2.4,(follow?Math.min(vw,vh):h)/21),Y=a=>h/2+(tilt-a)*py;
- status.textContent=['北','北東','東','南東','南','南西','西','北西'][Math.round(norm(az)/45)%8]+' '+Math.round(norm(az))%360+'°　展望図　'+(follow?(seen?(flat?'画面上端の向き':'背面の向き'):'方位取得中…'):'指で見回す');
+ const px=follow?Math.max(Math.hypot(vw,vh)/360,Math.min(vw,vh)*1.5/span):w/span;
+ const py=follow?px:Math.min(px*2.4,h/21),Y=a=>h/2+(tilt-a)*py;
+ status.textContent=['北','北東','東','南東','南','南西','西','北西'][Math.round(norm(az)/45)%8]+' '+Math.round(norm(az))%360+'°　展望図　'+(follow?(seen?(flat?'水平・画面上端':(tilt>=0?'仰角 ':'俯角 ')+Math.abs(tilt).toFixed(1)+'°'):'方位取得中…'):'指で見回す');
  function height(line,x){const a=2*norm(az+(x-w/2)/px),i=Math.floor(a);return line[i]+(line[(i+1)%720]-line[i])*(a-i);}
  data.bands.forEach(({line},i)=>{
   c.beginPath();c.moveTo(0,h);for(let x=0;x<=w;x++)c.lineTo(x,Y(height(line,x)));c.lineTo(w,h);c.closePath();
@@ -133,6 +138,6 @@ sky.onpointermove=e=>{if(!drag)return;if(follow){if(Math.hypot(e.clientX-drag.x,
 sky.onlostpointercapture=()=>drag=null;
 $('summitNorth').onclick=()=>{setFollow(false);az=0;tilt=0;paint();};
 $('summitPlus').onclick=()=>{span=Math.max(15,span/1.5);paint();};
-$('summitMinus').onclick=()=>{span=Math.min(follow?360*Math.min(sky.clientWidth,sky.clientHeight)/Math.hypot(sky.clientWidth,sky.clientHeight):360,span*1.5);paint();};
+$('summitMinus').onclick=()=>{span=Math.min(follow?540*Math.min(sky.clientWidth,sky.clientHeight)/Math.hypot(sky.clientWidth,sky.clientHeight):360,span*1.5);paint();};
 new ResizeObserver(paint).observe(sky);
 })();
