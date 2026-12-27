@@ -1,10 +1,10 @@
-# AR山ナビ Android 1.1
+# 峰しるべ Android 1.3
 
 Android 10以上、最新のAndroid System WebView推奨。android ブランチのルートの v6.4 とアイコンをビルド時に内蔵します。main の公開サイトとは別のアプリです。
 
 ## ビルド
 
-Linux、JDK 21、Python 3、Android SDK platform 35、build-tools 35.0.0 を用意します。ANDROID_HOME、KEYSTORE（非公開の署名用 PKCS12 の絶対パス）、AR_PASSWORD（パスワード）を環境変数に設定して、リポジトリルートで bash android/build.sh を実行します。出力先は android/out/MountainAR-1.1.apk です。署名鍵やパスワードはコミットしないでください。更新時は同じ鍵を使用し、versionCode を増やしてください。
+Linux、JDK 21、Python 3、Android SDK platform 35、build-tools 35.0.0 を用意します。ANDROID_HOME、KEYSTORE（非公開の署名用 PKCS12 の絶対パス）、AR_PASSWORD（パスワード）を環境変数に設定して、リポジトリルートで bash android/build.sh を実行します。出力先は android/out/Mineshirube-1.3.apk です。署名鍵やパスワードはコミットしないでください。更新時は同じ鍵を使用し、versionCode を増やしてください。
 
 ## 実機確認
 
@@ -14,3 +14,8 @@ Linux、JDK 21、Python 3、Android SDK platform 35、build-tools 35.0.0 を用�
 4. 事前保存後に機内モードで再起動し、対象山域の読込を確認。地図と標高データは初回取得に通信が必要。Web版の保存データは引き継ぎません。
 
 端末のセンサーとWebViewに依存します。方位や稜線は参考表示です。
+
+
+## 山頂展望
+
+起動画面の「山頂展望」または設定の「現在地・周辺地図」から開きます。山名を入力して候補を選択し、左右にドラッグして方位を変更します。GPSの観測地点と校正値は変更しません。半径100km、近端250mの標高データによる概略図で、実際の視界や植生、建物は反映されません。あらかじめ山頂を中心に山域を事前保存すると圏外でも利用できます。

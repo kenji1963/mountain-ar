@@ -129,7 +129,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     try{
      export=android.util.Base64.decode(data,android.util.Base64.DEFAULT);
      startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-      .setType(png?"image/png":"image/jpeg").putExtra(Intent.EXTRA_TITLE,"AR山ナビ_"+System.currentTimeMillis()+(png?".png":".jpg")),12);
+      .setType(png?"image/png":"image/jpeg").putExtra(Intent.EXTRA_TITLE,"峰しるべ_"+System.currentTimeMillis()+(png?".png":".jpg")),12);
     }catch(Exception ex){export=null;message("保存先を開けませんでした");}
    });
   }
@@ -143,3 +143,4 @@ public class MainActivity extends Activity implements SensorEventListener {
   catch(Exception ex){message("保存できませんでした");}
  }
 }
+

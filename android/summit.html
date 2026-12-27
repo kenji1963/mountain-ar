@@ -1,0 +1,14 @@
+<dialog id="summit" aria-label="山頂展望">
+ <div class="summitHead"><strong id="summitName">山頂展望</strong><button id="summitClose">閉じる</button></div>
+ <div id="summitPick">
+  <label for="summitQuery">どの山頂から眺めますか？</label>
+  <input id="summitQuery" type="search" placeholder="山名を検索　例：赤岳" autocomplete="off">
+  <div id="summitFav"></div>
+  <p id="summitTotal"></p><div id="summitList"></div>
+ </div>
+ <div id="summitView" hidden>
+  <canvas id="summitSky" aria-label="左右にスワイプして360度展望"></canvas>
+  <div id="summitStatus" role="status"></div>
+  <div id="summitTools"><button id="summitBack">山を変更</button><button id="summitNorth">北へ</button><button id="summitMinus" aria-label="縮小">−</button><button id="summitPlus" aria-label="拡大">＋</button></div>
+ </div>
+</dialog>
