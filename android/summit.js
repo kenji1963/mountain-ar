@@ -3,7 +3,9 @@ const dlg=$('summit'),sky=$('summitSky'),status=$('summitStatus'),query=$('summi
 const peaks=[['飯盛山（長野）',HOME.lat,HOME.lon,HOME.h],...peakCatalog];
 let seq=0,data=null,az=0,span=90,tilt=0,drag=null,last=-1;
 let follow=true,seen=0,filtered=null,flat=false,lastPaint=0,watch=0;
+let bank=0,lastScreen=null,filteredBank=null;
 function setFollow(on){
+ bank=0;filteredBank=null;lastScreen=null;
  follow=on;filtered=null;seen=0;flat=false;
  $('summitFollow').setAttribute('aria-pressed',String(on));
  $('summitFollow').textContent=on?'方位 ON':'方位 OFF';
@@ -23,16 +25,25 @@ window.summitReading=r=>{
  // Upright: rear optical axis. Flat: visual top edge of the display.
  const a=(window.screen.orientation?.angle||0)*RAD;
  const horizontal=Math.hypot(r[2],r[5]);
- flat=horizontal<(flat?.53:.35);
+ const wasFlat=flat;
+ flat=horizontal<(flat ? .28 : .16);
+ const screenChanged=lastScreen!==a;
+ lastScreen=a;
+ // Device right/top vertical components, expressed in the displayed screen axes.
+ const right=r[6]*Math.cos(a)-r[7]*Math.sin(a);
+ const up=r[6]*Math.sin(a)+r[7]*Math.cos(a);
+ const targetBank=flat ? 0 : Math.atan2(right,up)/RAD;
  const east=flat?r[0]*Math.sin(a)+r[1]*Math.cos(a):-r[2];
  const north=flat?r[3]*Math.sin(a)+r[4]*Math.cos(a):-r[5];
  if(!(Math.hypot(east,north)>.1))return;
  const raw=norm(Math.atan2(east,north)/RAD);
  const dt=Math.max(0,now-seen);
  filtered=filtered===null||dt>1000?raw:norm(filtered+delta(raw,filtered)*(1-Math.exp(-dt/135)));
- const first=!seen;seen=now;
- if(first||(now-lastPaint>=45&&Math.abs(delta(filtered,az))>.18)){
-  az=filtered;lastPaint=now;paint();
+ const first=!seen||screenChanged||wasFlat!==flat||dt>1000;
+ filteredBank=first?targetBank:filteredBank+delta(targetBank,filteredBank)*(1-Math.exp(-dt/85));
+ seen=now;
+ if(first||(now-lastPaint>=45&&(Math.abs(delta(filtered,az))>.18||Math.abs(delta(filteredBank,bank))>.25))){
+  bank=filteredBank;az=filtered;lastPaint=now;paint();
  }
 };
 function pickButton(i,short){
@@ -64,7 +75,7 @@ $('summitBack').onclick=pick;query.oninput=list;
 async function show(i){
  const job=++seq,[name,lat,lon,h]=peaks[i],site={name,lat,lon,h};
  $('summitPick').hidden=true;$('summitView').hidden=false;$('summitName').textContent=name+'　'+h+' m';
- data=null;az=0;span=90;tilt=0;paint();
+ data=null;az=0;span=90;tilt=0;bank=0;paint();
  status.textContent='標高データを読み込み中…';
  try{
   const rings=[],bands=[100,50,25,12,6,3,1.5].map(limit=>({limit,line:new Float32Array(720).fill(-90)}));
@@ -87,13 +98,18 @@ async function show(i){
 }
 function paint(){
  if(!dlg.open||$('summitView').hidden)return;
- const w=sky.clientWidth,h=sky.clientHeight;if(!w||!h)return;
+ const vw=sky.clientWidth,vh=sky.clientHeight;if(!vw||!vh)return;
+ const angle=bank*RAD,cos=Math.abs(Math.cos(angle)),sin=Math.abs(Math.sin(angle));
+ const w=Math.ceil(vw*cos+vh*sin),h=Math.ceil(vh*cos+vw*sin);
  const d=Math.min(devicePixelRatio,2),c=sky.getContext('2d');
- sky.width=Math.round(w*d);sky.height=Math.round(h*d);c.scale(d,d);
+ if(sky.width!==Math.round(vw*d))sky.width=Math.round(vw*d);
+ if(sky.height!==Math.round(vh*d))sky.height=Math.round(vh*d);
+ c.setTransform(d,0,0,d,0,0);c.translate(vw/2,vh/2);c.rotate(angle);c.translate(-w/2,-h/2);
  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#548eb9');g.addColorStop(.62,'#e4f0eb');g.addColorStop(1,'#9bbab9');c.fillStyle=g;c.fillRect(0,0,w,h);
  if(!data)return;
- const px=w/span,py=Math.min(px*2.4,h/21),Y=a=>h*.53+(tilt-a)*py;
- status.textContent=['北','北東','東','南東','南','南西','西','北西'][Math.round(norm(az)/45)%8]+' '+Math.round(norm(az))%360+'°　展望図　'+(follow?(seen?(flat?'画面上端の向き':'スマホの向き'):'方位取得中…'):'指で見回す');
+ const px=follow?Math.max(w/360,Math.min(vw,vh)/span):w/span;
+ const py=Math.min(px*2.4,(follow?Math.min(vw,vh):h)/21),Y=a=>h/2+(tilt-a)*py;
+ status.textContent=['北','北東','東','南東','南','南西','西','北西'][Math.round(norm(az)/45)%8]+' '+Math.round(norm(az))%360+'°　展望図　'+(follow?(seen?(flat?'画面上端の向き':'背面の向き'):'方位取得中…'):'指で見回す');
  function height(line,x){const a=2*norm(az+(x-w/2)/px),i=Math.floor(a);return line[i]+(line[(i+1)%720]-line[i])*(a-i);}
  data.bands.forEach(({line},i)=>{
   c.beginPath();c.moveTo(0,h);for(let x=0;x<=w;x++)c.lineTo(x,Y(height(line,x)));c.lineTo(w,h);c.closePath();
@@ -117,6 +133,6 @@ sky.onpointermove=e=>{if(!drag)return;if(follow){if(Math.hypot(e.clientX-drag.x,
 sky.onlostpointercapture=()=>drag=null;
 $('summitNorth').onclick=()=>{setFollow(false);az=0;tilt=0;paint();};
 $('summitPlus').onclick=()=>{span=Math.max(15,span/1.5);paint();};
-$('summitMinus').onclick=()=>{span=Math.min(360,span*1.5);paint();};
+$('summitMinus').onclick=()=>{span=Math.min(follow?360*Math.min(sky.clientWidth,sky.clientHeight)/Math.hypot(sky.clientWidth,sky.clientHeight):360,span*1.5);paint();};
 new ResizeObserver(paint).observe(sky);
 })();
